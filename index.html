@@ -244,4 +244,6 @@ function mcUnlock(){var name=document.getElementById('mName').value.trim(),raw=d
 function helpSend(){var name=document.getElementById('hName').value.trim(),raw=document.getElementById('hPhone').value;
  if(!name){alert('اكتب اسمك.');return;} if(!normPhone(raw)){alert(PHONE_ERR);return;}
  postLead(name,raw.trim(),'محتاج حد يشرحلي','محتاج حد يشرحلي: '+document.getElementById('hInterest').value.trim());document.getElementById('hMsg').style.display='block';}
-</script></body></html>
+</script><script>(function(){var P={"alex": "https://red-prod.s3.eu-central-1.amazonaws.com/red/media/unitapp/images/Palm_Hills_Alex_Villla_1_Resized.png", "unit": "https://www.thepointproperty.com/assets/gallery/palm-hills-alexandria-g1.webp", "badya": "https://palmhillsdev.com/assets/img/projects/badya/og.jpg", "h97": "https://palmhillsdev.com/assets/img/projects/97-hills/og.jpg"};var order=['alex','badya','h97'];
+document.querySelectorAll('.dcard').forEach(function(e,i){e.style.background='linear-gradient(0deg,rgba(15,25,45,.72),rgba(15,25,45,.05) 60%),url('+P[order[i]]+') center/cover';});
+document.querySelectorAll('.ucard .ph').forEach(function(e){e.style.background='url('+P.unit+') center/cover';e.style.color='transparent';});})();</script></body></html>

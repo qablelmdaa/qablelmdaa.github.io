@@ -117,7 +117,7 @@ function minp(d){return Math.min.apply(null,d.units.map(function(u){return u.pri
 var q=/[?&]d=(\d+)/.exec(location.search),pg=document.getElementById('pg'),h='';
 if(q&&DEVELOPERS[+q[1]]){var i=+q[1],d=DEVELOPERS[i];document.title='قبل الإمضا | '+NM[i];
  h+='<div class="dhero" style="background:'+bg(i)+'"><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+d.note+'</div></div></div>';
- h+='<div class="sec"><a class="bk" href="developer.html">← كل المطوّرين</a><h2>المشروع: '+nh(i)+'</h2>';
+ h+='<div class="sec"><a class="bk" href="developer.html">← كل المطوّرين</a><h2 style="display:block">المشروع: '+nh(i)+'</h2>';
  h+=d.units.slice().sort(function(a,b){return a.price-b.price;}).map(function(u){var cash=u.price*(1-d.cd/100),dn=u.price*d.down/100;
   var msg='عايز أعرف تفاصيل '+u.label+' في '+NM[i];
   return '<div class="pu"><div class="nm">'+u.label+'</div><div class="r2"><span>السعر</span><b>'+fmt(u.price)+' ج</b></div><div class="r2"><span>المقدم ('+d.down+'%)</span><b>'+fmt(dn)+' ج</b></div><div class="r2"><span>سعر الكاش</span><b>'+fmt(cash)+' ج</b></div><div class="r2"><span>خطة السداد</span><b>'+d.note+'</b></div><a class="wa" href="https://wa.me/201035296292?text='+encodeURIComponent(msg)+'">واتساب عن الوحدة</a></div>';}).join('');

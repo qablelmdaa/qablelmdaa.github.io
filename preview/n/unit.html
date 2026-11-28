@@ -89,16 +89,77 @@ footer .sig{font-family:'Aref Ruqaa',serif;font-size:20px;color:var(--navy);marg
 <div class="price" id="up" style="font-size:24px;margin-top:10px"></div>
 <div class="rc" id="uplan"></div>
 <div class="acts" style="margin-top:12px"><a href="tel:01035296292">📞 اتصل</a><a class="wa" href="https://wa.me/201035296292">واتساب</a></div></div>
-<div class="card" id="calc"><h3>احسب الوحدة دي بفلوسك</h3><div class="sub">اكتب الكاش اللي معاك، وهنفرجك الحسبة سنة بسنة، وتنزّلها إكسيل.</div>
+<div class="card" id="calc"><h3>احسب الوحدة دي بفلوسك</h3><div class="sub">اكتب الكاش اللي معاك وشوف النتيجة، وباقي الحسبة سنة بسنة بتوصلك مع الإكسيل.</div>
 <input id="cCash" inputmode="numeric" placeholder="الكاش اللي معاك (جنيه)"><button class="btn" onclick="calcUnit()">احسب</button>
 <div id="cRes"></div></div>
-<footer><div class="sig">قبل الإمضا … غير بعدها</div><div><a href="https://www.youtube.com/@Ablelemdaa">يوتيوب «قبل الإمضا»</a> • <a href="https://www.tiktok.com/@mohabeldafrawy">تيك توك</a></div></footer><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script>
+<footer><div class="sig">قبل الإمضا … غير بعدها</div><div><a href="https://www.youtube.com/@Ablelemdaa">يوتيوب «قبل الإمضا»</a> • <a href="https://www.tiktok.com/@mohabeldafrawy">تيك توك</a></div></footer><script>
 var LEADS_ENDPOINT="https://script.google.com/macros/s/AKfycbxZazefSknItf4HTo24BQEJUGCaG6cr_rH9Km9hiRv3U4EmeeVmCDvtp2_JQLk4ukn0/exec";var CB_N=0;
 function fmt(x){return Math.round(x).toLocaleString("en-US");}
 function num(id){return parseFloat(document.getElementById(id).value.replace(/[^0-9.]/g,''));}
 function serverCalc(params,onOk){var cb='__calcCb'+(++CB_N);var q='action=calc';for(var k in params)q+='&'+k+'='+encodeURIComponent(params[k]);
  window[cb]=function(r){try{delete window[cb];}catch(e){window[cb]=undefined;}onOk(r);};
  var s=document.createElement('script');s.src=LEADS_ENDPOINT+'?'+q+'&callback='+cb;s.onerror=function(){alert('النت وقع؟ جرب تاني.');};document.body.appendChild(s);}
+function normPhone(p){
+  p = (p||"").replace(/[٠-٩۰-۹]/g, function(d){ var i = "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(d); return (i%10)+""; });
+  if(/[a-zA-Zء-ي]/.test(p)){ return null; }
+  var hadPlus = /^\s*\+/.test(p);
+  p = p.replace(/[\s\-\(\)]/g,"");
+  var digits = p.replace(/\D/g,"");
+  var eg = digits;
+  if(eg.indexOf("0020")===0){ eg = "0"+eg.substring(4); }
+  else if(eg.indexOf("20")===0 && eg.length===12){ eg = "0"+eg.substring(2); }
+  if(/^1[0125][0-9]{8}$/.test(eg)){ eg = "0"+eg; }
+  if(/^01[0125][0-9]{8}$/.test(eg) && !/^(\d)\1+$/.test(eg.substring(1))){ return "2"+eg; }
+  var intl = null;
+  if(hadPlus){ intl = digits; }
+  else if(p.indexOf("00")===0){ intl = digits.substring(2); }
+  if(intl && intl.length>=8 && intl.length<=15 && !/^(\d)\1+$/.test(intl)){ return intl; }
+  return null;
+}
+var PHONE_ERR = "رقم الموبايل مش صح. اكتب رقم مصري 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015، أو رقم دولي بـ + وكود الدولة.";
+function postLead(name, phone, intent, kind){
+  if(LEADS_ENDPOINT){
+    try {
+      fetch(LEADS_ENDPOINT, {method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:'name='+encodeURIComponent(name)+'&phone='+encodeURIComponent(phone)
+          +'&intent='+encodeURIComponent(intent)+'&source='+encodeURIComponent(kind)+'&strict=1'});
+    } catch(e){}
+  }
+}
+var UNLOCKED=false, LOCKED_=[], PENDING_=[];
+function lockBlur_(els, parent, ref){
+  if(UNLOCKED) return;
+  var g=document.getElementById('gate');
+  els.forEach(function(e){ if(e){ e.classList.add('blurred'); LOCKED_.push(e); } });
+  parent.insertBefore(g, ref||null); g.style.display='block';
+}
+function finishUnlock_(){
+  UNLOCKED=true;
+  LOCKED_.forEach(function(e){ e.classList.remove('blurred'); }); LOCKED_=[];
+  var g=document.getElementById('gate'); g.style.display='none'; g.style.order='';
+  var p=PENDING_; PENDING_=[]; setTimeout(function(){ p.forEach(function(f){ try{f();}catch(e){} }); }, 2500);
+}
+function unlock(){
+  var name = document.getElementById('leadName').value.trim();
+  var rawPhone = document.getElementById('leadPhone').value;
+  var phone = normPhone(rawPhone);
+  if(!name){ alert("اكتب اسمك."); return; }
+  if(!phone){ alert(PHONE_ERR); return; }
+  if(!chosenIntent){ alert("اختار: بتفكر تشتري إمتى؟"); return; }
+  try{localStorage.setItem('qe_lead_v1',JSON.stringify({name:name,phone:rawPhone.trim(),intent:chosenIntent}));}catch(e){}
+  postLead(name, rawPhone.trim(), chosenIntent, 'حاسبة قبل الإمضا');
+  finishUnlock_();
+}
+function sendGuide(){
+  var name = document.getElementById('leadName').value.trim();
+  var rawPhone = document.getElementById('leadPhone').value;
+  var phone = normPhone(rawPhone);
+  if(!phone){ alert(PHONE_ERR); return; }
+  postLead(name, rawPhone.trim(), chosenIntent, 'طلب الجايد');
+  document.getElementById('leadMsg').style.display = 'block';
+}
+var CB_N = 0;
 
 var UNITS=[{"name": "شقة ١٥٥م²، أليكس ويست", "loc": "٣ غرف | استلام خلال سنة", "area": 155, "price": 7442000, "over": 0, "paid": 0, "down": 52.41, "n": 20, "m": 3, "cash": 3900000, "inst": 177140, "remain": 3542000, "extra": "رسوم إضافية: صيانة 310,000 + مرافق 155,000 + تنازل 310,000 (إجمالي 775,000 ج)"}, {"name": "شقة ١٥٣م² صف أول النادي، أليكس ويست", "loc": "٣ غرف | دور خامس | استلام فوري", "area": 153, "price": 7420000, "over": 0, "paid": 0, "down": 92.99, "n": 15, "m": 3, "cash": 6900000, "inst": 35000, "remain": 520000, "extra": "المتبقي بعد الكاش 520,000 ج على أقساط ربع سنوية"}];var I=parseInt((location.search.match(/i=(\d+)/)||[0,0])[1]);var U=UNITS[I]||UNITS[0];var LAST=null;
 document.getElementById('un').textContent=U.name;document.getElementById('ul').textContent=U.loc;document.getElementById('up').innerHTML=fmt(U.price)+' <small>جنيه</small>';
@@ -111,13 +172,18 @@ function calcUnit(){var C=num('cCash');if(!C||C<=0){alert('اكتب الكاش �
   LAST={C:C,r:r};
   var h='<div class="rc"><div class="u" style="font-size:15px">'+(r.covers?'الاستثمار بيغطي الأقساط لحد آخر قسط 🎉':'الاستثمار مش بيغطي الخطة كلها')+'</div>';
   h+='<div class="cmp"><div class="col me"><div class="hd">الحسبة</div><div class="k">المقدم</div><div class="k">القسط ربع السنوي</div><div class="k">'+(r.covers?'هيفضلك في الآخر':'بتخلص في السنة')+'</div><div class="v">'+fmt(r.down)+'</div><div class="v">'+fmt(r.inst)+'</div><div class="v">'+(r.covers?fmt(r.leftover):r.failYear)+'</div></div></div>';
-  h+='<table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:6px"><tr style="color:#7a705a"><td>السنة</td><td>أول السنة</td><td>العائد</td><td>القسط</td><td>آخر السنة</td></tr>'+(r.years||[]).map(function(y){return '<tr style="border-top:1px solid #e4dac2"><td>'+y.y+'</td><td>'+fmt(y.start)+'</td><td>'+fmt(y.yld)+'</td><td>'+fmt(y.paid)+'</td><td>'+fmt(y.end)+'</td></tr>';}).join('')+'</table>';
-  h+='<button class="btn wa" onclick="dlXlsx()">نزّل الحسبة إكسيل 📊</button></div>';
+  h+='<div id="gateBox"><div class="sub" style="margin:12px 0 0">فيه باقي الحسبة سنة بسنة، والإكسيل بيوصلك واتساب.</div><button class="btn" onclick="showGate()">شوف باقي الحسبة</button></div>';
+  h+='<div id="gateForm" style="display:none"><div class="sub" style="margin:12px 0 0">اكتب اسمك ورقمك وهتشوف باقي الحسبة:</div><input id="gName" placeholder="الاسم" autocomplete="name"><input id="gPhone" type="tel" inputmode="tel" placeholder="الموبايل 01xxxxxxxxx"><button class="btn" onclick="unlockCalc()">وريني باقي الحسبة</button></div>';
+  h+='<div id="restBox" style="display:none"></div></div>';
   document.getElementById('cRes').innerHTML=h;});}
-function dlXlsx(){ if(!LAST)return; if(typeof XLSX==='undefined'){alert('الإكسيل مش جاهز، جرب تاني بعد ثانية.');return;}
+function showGate(){document.getElementById('gateBox').style.display='none';document.getElementById('gateForm').style.display='block';}
+function unlockCalc(){
+ var name=document.getElementById('gName').value.trim(),raw=document.getElementById('gPhone').value;
+ if(!name){alert('اكتب اسمك.');return;} if(!normPhone(raw)){alert(PHONE_ERR);return;}
  var r=LAST.r,C=LAST.C;
- var sum=[['حسبة «قبل الإمضا»'],[],['الوحدة',U.name],['تفاصيل',U.loc],['سعر الوحدة (ج)',U.price],['نسبة المقدم %',U.down],['عدد الأقساط',U.n],['القسط كل (شهور)',U.m],[],['الكاش اللي معاك (ج)',C],['المقدم (ج)',r.down],['المبلغ المستثمر (ج)',r.invest],['القسط (ج)',r.inst],['إجمالي الأقساط (ج)',r.totalInst],[],['النتيجة',r.covers?'الاستثمار بيغطي الأقساط لحد آخر قسط':'الاستثمار مش بيغطي الخطة'],[r.covers?'هيفضلك في الآخر (ج)':'بتخلص في السنة',r.covers?r.leftover:r.failYear]];
- var yrs=[['السنة','أول السنة','العائد','القسط السنوي','آخر السنة','من جيبك']].concat((r.years||[]).map(function(y){return [y.y,y.start,y.yld,y.paid,y.end,y.oop||0];}));
- var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'ملخص');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(yrs),'سنة بسنة');
- XLSX.writeFile(wb,'qabl-elemda-hesba.xlsx');}
+ postLead(name,raw.trim(),'محتاج الإكسيل لحسبة وحدة','حسبة وحدة: '+U.name+' | كاش '+fmt(C));
+ var h='<table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:10px"><tr style="color:#7a705a"><td>السنة</td><td>أول السنة</td><td>العائد</td><td>القسط</td><td>آخر السنة</td></tr>'+(r.years||[]).map(function(y){return '<tr style="border-top:1px solid #e4dac2"><td>'+y.y+'</td><td>'+fmt(y.start)+'</td><td>'+fmt(y.yld)+'</td><td>'+fmt(y.paid)+'</td><td>'+fmt(y.end)+'</td></tr>';}).join('')+'</table>';
+ var msg='أهلاً، أنا '+name+'. عملت حسبة الوحدة «'+U.name+'» على موقع «قبل الإمضا» بكاش '+fmt(C)+' ج وعايز شيت الإكسيل بحسابتي.';
+ h+='<div class="sub" style="margin:12px 0 0">كلمنا واتساب وهنبعتلك الإكسيل.</div><a class="btn wa" href="https://wa.me/201035296292?text='+encodeURIComponent(msg)+'">كلمنا واتساب واستلم الإكسيل 📊</a>';
+ document.getElementById('gateForm').style.display='none';var rb=document.getElementById('restBox');rb.innerHTML=h;rb.style.display='block';}
 </script></body></html>

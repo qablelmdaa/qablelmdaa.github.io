@@ -728,9 +728,9 @@ function calc(){
     var found=[], di=0;
     function nextDev(){
       if(di>=DEVELOPERS.length){ show(); return; }
-      var d=DEVELOPERS[di++], us=d.units.filter(function(u){var cp=u.price*(1-d.cd/100);return cp<=C && cp>=C*0.75;}).sort(function(a,b){return b.price-a.price;}).slice(0,2), k=0, hits=[];
+      var d=DEVELOPERS[di++], us=d.units.filter(function(u){var cp=u.price*(1-d.cd/100);return cp<=C;}).sort(function(a,b){return b.price-a.price;}), k=0, hits=[];
       (function tryU(){
-        if(k>=us.length){ if(hits.length) found.push({d:d,hits:hits}); nextDev(); return; }
+        if(k>=us.length){ hits.forEach(function(y){found.push({d:d,u:y.u,r:y.r});}); nextDev(); return; }
         var u=us[k++];
         serverCalc({type:'invest',model:'ladder',cash:C,price:u.price,down:d.down,n:d.years*4,m:3},function(r){
           if(r&&!r.error&&r.covers) hits.push({u:u,r:r});
@@ -740,15 +740,13 @@ function calc(){
     }
     function show(){
       if(!found.length){ out.innerHTML='<div class="pv-note">الكاش ده مش بيغطي أي وحدة لحد آخر الخطة. كلمنا واتساب نشوف بدائل.</div>'; more.style.display='block'; return; }
-      found.sort(function(a,b){return b.hits[0].u.price-a.hits[0].u.price;});
+      found.sort(function(a,b){return b.u.price-a.u.price;});
       var h='';
       found.forEach(function(x){
-        h+='<div class="pv-dev"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div>';
-        x.hits.forEach(function(y){
-          h+='<div class="u" style="margin-top:8px">'+y.u.label+' · '+fmt(y.u.price)+' ج</div>'
-           +'<div class="pv-cmp"><div class="col"><div class="hd">كاش عند المطوّر</div>'+(x.d.cd?('<div class="k">الخصم</div><div class="v">'+x.d.cd+'%</div><div class="k">تدفع</div><div class="v">'+fmt(y.u.price*(1-x.d.cd/100))+'</div><div class="k">يفضلك</div><div class="v">'+fmt(C-y.u.price*(1-x.d.cd/100))+'</div>'):'<div class="k" style="padding:8px 0">خصم الكاش لسه بنأكده</div>')+'</div><div class="col me"><div class="hd">فكرتنا: مقدم + استثمار</div><div class="k">المقدم</div><div class="v">'+fmt(y.r.down)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(y.r.inst)+'</div><div class="k">يفضلك في الآخر</div><div class="v">'+fmt(y.r.leftover)+'</div></div></div>';
-        });
-        h+='</div>';
+        var y=x, cp=y.u.price*(1-x.d.cd/100);
+        h+='<div class="pv-dev"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div>'
+         +'<div class="u" style="margin-top:8px">'+y.u.label+' · '+fmt(y.u.price)+' ج</div>'
+         +'<div class="pv-cmp"><div class="col"><div class="hd">كاش عند المطوّر</div><div class="k">الخصم</div><div class="v">'+x.d.cd+'%</div><div class="k">تدفع</div><div class="v">'+fmt(cp)+'</div><div class="k">يفضلك</div><div class="v">'+fmt(C-cp)+'</div></div><div class="col me"><div class="hd">فكرتنا: مقدم + استثمار</div><div class="k">المقدم</div><div class="v">'+fmt(y.r.down)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(y.r.inst)+'</div><div class="k">يفضلك في الآخر</div><div class="v">'+fmt(y.r.leftover)+'</div></div></div></div>';
       });
       out.innerHTML=h; more.style.display='block';
     }

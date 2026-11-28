@@ -728,7 +728,7 @@ function calc(){
     var found=[], di=0;
     function nextDev(){
       if(di>=DEVELOPERS.length){ show(); return; }
-      var d=DEVELOPERS[di++], us=d.units.filter(function(u){return u.price>=C*0.7 && u.price<=C*1.6;}).sort(function(a,b){return Math.abs(a.price-C)-Math.abs(b.price-C);}).slice(0,2), k=0, hits=[];
+      var d=DEVELOPERS[di++], us=d.units.filter(function(u){var cp=u.price*(1-d.cd/100);return cp<=C && cp>=C*0.75;}).sort(function(a,b){return b.price-a.price;}).slice(0,2), k=0, hits=[];
       (function tryU(){
         if(k>=us.length){ if(hits.length) found.push({d:d,hits:hits}); nextDev(); return; }
         var u=us[k++];

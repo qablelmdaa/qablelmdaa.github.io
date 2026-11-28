@@ -168,6 +168,12 @@
   #devCard input#devCash{font-size:26px;height:62px;text-align:center;font-weight:800}
   #devCard .btn{height:56px;font-size:1.1rem;margin-top:12px}
   .pv-dev{margin-top:10px}
+  .pv-cmp{display:flex;gap:8px;margin-top:8px}
+  .pv-cmp .col{flex:1;border:1.5px solid #cdbf9f;border-radius:12px;padding:8px;background:#fff}
+  .pv-cmp .col.me{border-color:#1f3b63;background:#f4f7fc}
+  .pv-cmp .hd{font-weight:800;font-size:12px;color:#1f3b63;margin-bottom:4px;text-align:center}
+  .pv-cmp .k{font-size:11px;color:#6b624d;margin-top:2px}
+  .pv-cmp .v{font-weight:800;font-size:13.5px;color:#1f3b63}
   details.pv-more{background:#fffdf7;border:2px dashed #cdbf9f;border-radius:16px;margin:14px 0;padding:0}
   details.pv-more>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;color:#1f3b63;font-size:15px;display:flex;justify-content:space-between;align-items:center}
   details.pv-more>summary::-webkit-details-marker{display:none}
@@ -714,6 +720,7 @@ function calc(){
   help.parentNode.insertBefore(units, help.nextSibling);
   units.parentNode.insertBefore(calcs, units.nextSibling);
   units.querySelector('h2').textContent='وحدات تقدر تتفرج عليها';
+  DEVELOPERS.forEach(function(d){ d.cd=34.5; });
   window.devPick=function(){
     var C=num('devCash');
     if(!C||C<=0){ alert('اكتب الكاش اللي معاك.'); return; }
@@ -721,9 +728,9 @@ function calc(){
     var found=[], di=0;
     function nextDev(){
       if(di>=DEVELOPERS.length){ show(); return; }
-      var d=DEVELOPERS[di++], us=d.units.slice().sort(function(a,b){return b.price-a.price;}), k=0, hits=[];
+      var d=DEVELOPERS[di++], us=d.units.filter(function(u){return u.price>=C*0.7 && u.price<=C*1.6;}).sort(function(a,b){return Math.abs(a.price-C)-Math.abs(b.price-C);}).slice(0,2), k=0, hits=[];
       (function tryU(){
-        if(k>=us.length || hits.length>=3){ if(hits.length) found.push({d:d,hits:hits}); nextDev(); return; }
+        if(k>=us.length){ if(hits.length) found.push({d:d,hits:hits}); nextDev(); return; }
         var u=us[k++];
         serverCalc({type:'invest',model:'ladder',cash:C,price:u.price,down:d.down,n:d.years*4,m:3},function(r){
           if(r&&!r.error&&r.covers) hits.push({u:u,r:r});
@@ -739,7 +746,7 @@ function calc(){
         h+='<div class="pv-dev"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div>';
         x.hits.forEach(function(y){
           h+='<div class="u" style="margin-top:8px">'+y.u.label+' · '+fmt(y.u.price)+' ج</div>'
-           +'<div class="pv-nums"><div><div class="k">المقدم</div><div class="v">'+fmt(y.r.down)+'</div></div><div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(y.r.inst)+'</div></div><div><div class="k">هيفضلك في جيبك</div><div class="v">'+fmt(y.r.leftover)+'</div></div></div>';
+           +'<div class="pv-cmp"><div class="col"><div class="hd">كاش عند المطوّر</div>'+(x.d.cd?('<div class="k">الخصم</div><div class="v">'+x.d.cd+'%</div><div class="k">تدفع</div><div class="v">'+fmt(y.u.price*(1-x.d.cd/100))+'</div><div class="k">يفضلك</div><div class="v">'+fmt(C-y.u.price*(1-x.d.cd/100))+'</div>'):'<div class="k" style="padding:8px 0">خصم الكاش لسه بنأكده</div>')+'</div><div class="col me"><div class="hd">فكرتنا: مقدم + استثمار</div><div class="k">المقدم</div><div class="v">'+fmt(y.r.down)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(y.r.inst)+'</div><div class="k">يفضلك في الآخر</div><div class="v">'+fmt(y.r.leftover)+'</div></div></div>';
         });
         h+='</div>';
       });

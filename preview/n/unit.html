@@ -172,9 +172,9 @@ function calcUnit(){var C=num('cCash');if(!C||C<=0){alert('اكتب الكاش �
   LAST={C:C,r:r};
   var h='<div class="rc"><div class="u" style="font-size:15px">'+(r.covers?'الاستثمار بيغطي الأقساط لحد آخر قسط 🎉':'الاستثمار مش بيغطي الخطة كلها')+'</div>';
   h+='<div class="cmp"><div class="col me"><div class="hd">الحسبة</div><div class="k">المقدم</div><div class="k">القسط ربع السنوي</div><div class="k">'+(r.covers?'هيفضلك في الآخر':'بتخلص في السنة')+'</div><div class="v">'+fmt(r.down)+'</div><div class="v">'+fmt(r.inst)+'</div><div class="v">'+(r.covers?fmt(r.leftover):r.failYear)+'</div></div></div>';
-  var y1=(r.years||[])[0];
-  if(y1){h+='<table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:8px"><tr style="color:#7a705a"><td>السنة</td><td>أول السنة</td><td>العائد</td><td>القسط</td><td>آخر السنة</td></tr><tr style="border-top:1px solid #e4dac2"><td>'+y1.y+'</td><td>'+fmt(y1.start)+'</td><td>'+fmt(y1.yld)+'</td><td>'+fmt(y1.paid)+'</td><td>'+fmt(y1.end)+'</td></tr></table>';}
-  h+='<div id="gateBox"><div class="sub" style="margin:12px 0 0">دي أول سنة بس. باقي السنين والإكسيل بيوصلك بعد ما تسيب بياناتك.</div><button class="btn" onclick="showGate()">شوف باقي الحسبة</button></div>';
+  var ys=(r.years||[]).slice(0,2);
+  if(ys.length){h+='<table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:8px"><tr style="color:#7a705a"><td>السنة</td><td>أول السنة</td><td>العائد</td><td>القسط</td><td>آخر السنة</td></tr>'+ys.map(function(y){return '<tr style="border-top:1px solid #e4dac2"><td>'+y.y+'</td><td>'+fmt(y.start)+'</td><td>'+fmt(y.yld)+'</td><td>'+fmt(y.paid)+'</td><td>'+fmt(y.end)+'</td></tr>';}).join('')+'</table>';}
+  h+='<div id="gateBox"><button class="btn" onclick="showGate()">شوف باقي الحسبة</button></div>';
   h+='<div id="gateForm" style="display:none"><div class="sub" style="margin:12px 0 0">اكتب اسمك ورقمك وهتشوف باقي الحسبة:</div><input id="gName" placeholder="الاسم" autocomplete="name"><input id="gPhone" type="tel" inputmode="tel" placeholder="الموبايل 01xxxxxxxxx"><button class="btn" onclick="unlockCalc()">وريني باقي الحسبة</button></div>';
   h+='<div id="restBox" style="display:none"></div></div>';
   document.getElementById('cRes').innerHTML=h;});}

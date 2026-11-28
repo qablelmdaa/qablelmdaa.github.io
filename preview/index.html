@@ -160,6 +160,21 @@
   .pv-dev .a{font-size:11px;color:#7d7669}
   .pv-dev .u{font-size:12.5px;color:#5c5545;margin:2px 0 7px}
   .pv-dev .p{font-size:11px;color:#7d7669;text-align:center;margin-top:6px}
+
+  header .logo{width:78px!important;height:78px!important;margin-bottom:4px!important}
+  #devCard{padding:20px 16px}
+  #devCard h2{font-size:1.15rem;margin:0 0 12px;text-align:center}
+  #devCard .sub,#devCard label{display:none}
+  #devCard input#devCash{font-size:26px;height:62px;text-align:center;font-weight:800}
+  #devCard .btn{height:56px;font-size:1.1rem;margin-top:12px}
+  .pv-dev{margin-top:10px}
+  details.pv-more{background:#fffdf7;border:2px dashed #cdbf9f;border-radius:16px;margin:14px 0;padding:0}
+  details.pv-more>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;color:#1f3b63;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+  details.pv-more>summary::-webkit-details-marker{display:none}
+  details.pv-more>summary:after{content:"+";font-size:20px;color:#e8772e}
+  details.pv-more[open]>summary:after{content:"−"}
+  details.pv-more>.pv-in{padding:0 8px 8px}
+  details.pv-more .card{box-shadow:none;margin-top:8px}
 </style>
 </head>
 <body>
@@ -672,5 +687,67 @@ function calc(){
 </script>
 
 <div class="pv-modal" id="pvModal" onclick="if(event.target===this)pvClose()"><div class="pv-sheet" id="pvSheet"></div></div>
+<script>
+(function(){
+  var dev=document.getElementById('devCard'), hd=document.querySelector('header');
+  hd.parentNode.insertBefore(dev, hd.nextSibling);
+  dev.querySelector('h2').textContent='اكتب الكاش اللي معاك 👇';
+  function mk(title, ids){
+    var d=document.createElement('details'); d.className='pv-more';
+    d.innerHTML='<summary>'+title+'</summary><div class="pv-in"></div>';
+    var box=d.querySelector('.pv-in');
+    ids.forEach(function(id){ var e=document.getElementById(id); if(e) box.appendChild(e); });
+    return d;
+  }
+  var help=document.getElementById('helpCard'), units=document.getElementById('unitsCard');
+  var calcs=mk('احسب وحدة معينة بنفسك',['calc1Wrap','calc2Wrap']);
+  var more=document.createElement('button'); more.className='btn'; more.id='pvMore'; more.style.display='none'; more.textContent='شوف باقي الوحدات';
+  more.onclick=function(){ units.scrollIntoView({behavior:'smooth'}); };
+  var wa=document.createElement('a'); wa.className='btn'; wa.style.cssText='display:block;text-align:center;text-decoration:none;background:#1fae5a;margin-top:10px'; wa.href='https://wa.me/201035296292'; wa.textContent='كلمنا واتساب';
+  var h2=help.querySelector('h2'); h2.textContent='كلمنا'; 
+  help.querySelector('.sub').textContent='سيب رقمك ونرجعلك، أو كلمنا واتساب على طول.';
+  help.querySelector('.tiny').style.display='none';
+  help.appendChild(wa);
+  var out=document.getElementById('devOut');
+  out.parentNode.appendChild(more);
+  dev.parentNode.insertBefore(help, dev.nextSibling);
+  help.parentNode.insertBefore(units, help.nextSibling);
+  units.parentNode.insertBefore(calcs, units.nextSibling);
+  units.querySelector('h2').textContent='وحدات تقدر تتفرج عليها';
+  window.devPick=function(){
+    var C=num('devCash');
+    if(!C||C<=0){ alert('اكتب الكاش اللي معاك.'); return; }
+    out.innerHTML='<div class="pv-note">بحسبلك...</div>';
+    var found=[], di=0;
+    function nextDev(){
+      if(di>=DEVELOPERS.length){ show(); return; }
+      var d=DEVELOPERS[di++], us=d.units.slice().sort(function(a,b){return b.price-a.price;}), k=0, hits=[];
+      (function tryU(){
+        if(k>=us.length || hits.length>=3){ if(hits.length) found.push({d:d,hits:hits}); nextDev(); return; }
+        var u=us[k++];
+        serverCalc({type:'invest',model:'ladder',cash:C,price:u.price,down:d.down,n:d.years*4,m:3},function(r){
+          if(r&&!r.error&&r.covers) hits.push({u:u,r:r});
+          tryU();
+        });
+      })();
+    }
+    function show(){
+      if(!found.length){ out.innerHTML='<div class="pv-note">الكاش ده مش بيغطي أي وحدة لحد آخر الخطة. كلمنا واتساب نشوف بدائل.</div>'; more.style.display='block'; return; }
+      found.sort(function(a,b){return b.hits[0].u.price-a.hits[0].u.price;});
+      var h='';
+      found.forEach(function(x){
+        h+='<div class="pv-dev"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div>';
+        x.hits.forEach(function(y){
+          h+='<div class="u" style="margin-top:8px">'+y.u.label+' · '+fmt(y.u.price)+' ج</div>'
+           +'<div class="pv-nums"><div><div class="k">المقدم</div><div class="v">'+fmt(y.r.down)+'</div></div><div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(y.r.inst)+'</div></div><div><div class="k">هيفضلك في جيبك</div><div class="v">'+fmt(y.r.leftover)+'</div></div></div>';
+        });
+        h+='</div>';
+      });
+      out.innerHTML=h; more.style.display='block';
+    }
+    nextDev();
+  };
+})();
+</script>
 </body>
 </html>

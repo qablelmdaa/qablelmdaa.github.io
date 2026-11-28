@@ -281,6 +281,15 @@
   </div>
   </div>
 
+  <div class="card" id="devCard">
+    <h2>الشقة بفلوس النهاردة؟ 🏠</h2>
+    <p class="sub">اكتب الكاش اللي معاك، وشوف تجيب إيه من كل مطوّر.</p>
+    <label>الكاش اللي معاك (جنيه)</label>
+    <input type="text" class="num" id="devCash" inputmode="numeric" placeholder="مثال: 3,000,000">
+    <button class="btn" onclick="devPick()">شوف تجيب إيه</button>
+    <div id="devOut"></div>
+  </div>
+
   <div class="card" id="helpCard">
     <h2>محتاج حد يشرحلي</h2>
     <p class="sub">سيب رقمك وأرجعلك بالوحدة المناسبة.</p>
@@ -422,29 +431,38 @@ function serverCalc(params, onOk){
 }
 
 var UNITS = [{"name": "شقة ١٥٥م²، أليكس ويست", "loc": "٣ غرف | استلام خلال سنة", "area": 155, "price": 7442000, "over": 0, "paid": 0, "down": 52.41, "n": 20, "m": 3, "cash": 3900000, "inst": 177140, "remain": 3542000, "extra": "رسوم إضافية: صيانة 310,000 + مرافق 155,000 + تنازل 310,000 (إجمالي 775,000 ج)"}, {"name": "شقة ١٥٣م² صف أول النادي، أليكس ويست", "loc": "٣ غرف | دور خامس | استلام فوري", "area": 153, "price": 7420000, "over": 0, "paid": 0, "down": 92.99, "n": 15, "m": 3, "cash": 6900000, "inst": 35000, "remain": 520000, "extra": "المتبقي بعد الكاش 520,000 ج على أقساط ربع سنوية"}];
-var DEVELOPERS = [{"name": "بالم هيلز إسكندرية", "area": "الإسكندرية", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "شقة · 90 م²", "price": 11317000}, {"label": "شقة · 161 م²", "price": 16183000}, {"label": "شقة · 119 م²", "price": 16234000}, {"label": "شقة · 179 م²", "price": 17940000}, {"label": "شقة · 169 م²", "price": 21154000}, {"label": "تاون هاوس · 194 م²", "price": 32539000}, {"label": "تاون هاوس · 197 م²", "price": 33301000}]}, {"name": "⁦97 Hills⁩", "area": "6 أكتوبر", "down": 10, "years": 12, "note": "مقدم 10% · 10 سنين", "units": [{"label": "شقة 1 غرف · 63 م²", "price": 5601000}, {"label": "شقة 1 غرف · 59 م²", "price": 6384000}, {"label": "شقة 3 غرف · 130 م²", "price": 9033000}, {"label": "شقة 2 غرف · 106 م²", "price": 9659000}, {"label": "شقة 2 غرف · 132 م²", "price": 10461000}, {"label": "شقة 3 غرف · 152 م²", "price": 12299000}, {"label": "شقة 3 غرف · 162 م²", "price": 13899000}, {"label": "فيلا · 466 م²", "price": 57780000}]}];
+var DEVELOPERS = [{"name": "بالم هيلز إسكندرية", "area": "الإسكندرية", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "شقة · 90 م²", "price": 11317000}, {"label": "شقة · 161 م²", "price": 16183000}, {"label": "شقة · 119 م²", "price": 16234000}, {"label": "شقة · 179 م²", "price": 17940000}, {"label": "شقة · 169 م²", "price": 21154000}, {"label": "تاون هاوس · 194 م²", "price": 32539000}, {"label": "تاون هاوس · 197 م²", "price": 33301000}]}, {"name": "بادية", "area": "6 أكتوبر", "down": 10, "years": 12, "note": "مقدم 5% + 5% بعد 3 شهور · 12 سنة", "units": [{"label": "شقة 1 غرف · 63 م²", "price": 5601000}, {"label": "شقة 1 غرف · 59 م²", "price": 6384000}, {"label": "شقة 3 غرف · 130 م²", "price": 9033000}, {"label": "شقة 2 غرف · 106 م²", "price": 9659000}, {"label": "شقة 2 غرف · 132 م²", "price": 10461000}, {"label": "شقة 3 غرف · 152 م²", "price": 12299000}, {"label": "شقة 3 غرف · 162 م²", "price": 13899000}, {"label": "فيلا · 466 م²", "price": 57780000}]}, {"name": "⁦97 Hills⁩", "area": "6 أكتوبر", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "بنتهاوس · 193 م²", "price": 29189000}, {"label": "تاون هاوس · 224 م²", "price": 35548000}, {"label": "فيلا · 206 م²", "price": 42011000}]}];
 function devPick(){
   var C = num('devCash');
   if(!C || C<=0){ alert('اكتب الكاش اللي معاك.'); return; }
-  var out=[];
-  DEVELOPERS.forEach(function(d){
-    var best=null;
-    d.units.forEach(function(u){
-      var down=u.price*d.down/100;
-      if(C>=down && (!best || u.price>best.u.price)) best={u:u,down:down};
+  var host=document.getElementById('devOut'); host.innerHTML='<div class="pv-note">بحسبلك...</div>';
+  var found=[], idx=0;
+  function nextDev(){
+    if(idx>=DEVELOPERS.length){ show(); return; }
+    var d=DEVELOPERS[idx++];
+    var us=d.units.slice().sort(function(a,b){return b.price-a.price;});
+    var k=0;
+    (function tryU(){
+      if(k>=us.length){ nextDev(); return; }
+      var u=us[k++];
+      serverCalc({type:'invest', model:'ladder', cash:C, price:u.price, down:d.down, n:d.years*4, m:3}, function(r){
+        if(r && !r.error && r.covers){ found.push({d:d,u:u,r:r}); nextDev(); }
+        else tryU();
+      });
+    })();
+  }
+  function show(){
+    if(!found.length){ host.innerHTML='<div class="pv-note">الكاش ده مش بيغطي أي وحدة لحد آخر الخطة. جرّب تزوّده أو كلمني واتساب.</div>'; return; }
+    found.sort(function(a,b){return b.u.price-a.u.price;});
+    var h='';
+    found.forEach(function(x){
+      h+='<div class="pv-dev"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.area+'</span></div><div class="u">'+x.u.label+'</div>'
+        +'<div class="pv-nums"><div><div class="k">المقدم</div><div class="v">'+fmt(x.r.down)+'</div></div><div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(x.r.inst)+'</div></div><div><div class="k">هيفضلك في جيبك</div><div class="v">'+fmt(x.r.leftover)+'</div></div></div>'
+        +'<div class="p">سعر الوحدة '+fmt(x.u.price)+' · '+x.d.note+'</div></div>';
     });
-    if(best) out.push({d:d,u:best.u,down:best.down,inst:(best.u.price-best.down)/(d.years*4)});
-  });
-  out.sort(function(a,b){return b.u.price-a.u.price;});
-  var host=document.getElementById('devOut');
-  if(!out.length){ host.innerHTML='<div class="pv-note">الكاش ده مش بيغطي مقدم أي وحدة عندنا دلوقتي. كلمني واتساب نشوف بدائل.</div>'; return; }
-  var h='';
-  out.forEach(function(r){
-    h+='<div class="pv-dev"><div class="t"><span class="n">'+r.d.name+'</span><span class="a">'+r.d.area+'</span></div><div class="u">'+r.u.label+'</div>'
-      +'<div class="pv-nums"><div><div class="k">المقدم</div><div class="v">'+fmt(r.down)+'</div></div><div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(r.inst)+'</div></div><div><div class="k">الإجمالي</div><div class="v">'+fmt(r.u.price)+'</div></div></div>'
-      +'<div class="p">'+r.d.note+' · '+(r.d.years*4)+' قسط ربع سنوي</div></div>';
-  });
-  host.innerHTML=h;
+    host.innerHTML=h;
+  }
+  nextDev();
 }
 function helpSend(){
   var name=document.getElementById('hName').value.trim();

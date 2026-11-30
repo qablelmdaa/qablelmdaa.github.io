@@ -112,13 +112,13 @@ var UNITS=[{"name": "شقة ١٥٥م²، أليكس ويست", "loc": "٣ غرف
 try{var c=JSON.parse(localStorage.getItem('qk_u')||'null');if(c&&c.length)UNITS=c;}catch(e){}
 var applied=JSON.stringify(UNITS);
 function num(v){v=String(v||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[,\s٬]/g,'');var n=parseFloat(v);return isNaN(n)?0:n;}
-function csv(t){var R=[],r=[],f='',q=false,i=0,ch;t=t.replace(/^\uFEFF/,'');for(;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch=='"')q=true;else if(ch==','){r.push(f);f='';}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';R.push(r);r=[];}else f+=ch;}if(f!==''||r.length){r.push(f);R.push(r);}return R;}
+function ft(s){return String(s||'').replace(/[\d٠-٩]{5,}/g,function(m){if(/^01\d{9}$/.test(m))return m;return m.replace(/\B(?=([\d٠-٩]{3})+(?![\d٠-٩]))/g,',');});}function csv(t){var R=[],r=[],f='',q=false,i=0,ch;t=t.replace(/^\uFEFF/,'');for(;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch=='"')q=true;else if(ch==','){r.push(f);f='';}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';R.push(r);r=[];}else f+=ch;}if(f!==''||r.length){r.push(f);R.push(r);}return R;}
 fetch(SU).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
 var R=csv(t);if(!R.length||R[0].length<5)return;var out=[];
 R.slice(1).forEach(function(x){var name=(x[0]||'').trim(),price=num(x[3]);if(!name||price<=0)return;if((x[12]||'').trim()==='لا')return;
 var cash=num(x[4]),n=num(x[7]),m=num(x[6])||3,inst=num(x[5]);var rem=(x[8]||'').trim()===''?Math.max(price-cash,0):num(x[8]);
 var p=[(x[10]||'').trim(),(x[11]||'').trim()].filter(function(u){return /^https?:\/\//.test(u);});
-out.push({name:name,loc:(x[1]||'').trim(),area:num(x[2]),price:price,over:0,paid:0,down:Math.round(cash/price*10000)/100,n:n,m:m,cash:cash,inst:inst,remain:rem,extra:(x[9]||'').trim(),p:p});});
+out.push({name:ft(name),loc:ft((x[1]||'').trim()),area:num(x[2]),price:price,over:0,paid:0,down:Math.round(cash/price*10000)/100,n:n,m:m,cash:cash,inst:inst,remain:rem,extra:ft((x[9]||'').trim()),p:p});});
 if(!out.length){if(localStorage.getItem('qk_u')){localStorage.removeItem('qk_u');if(applied!==JSON.stringify(window.__UF))rl();}return;}
 var s=JSON.stringify(out);if(s!==applied){localStorage.setItem('qk_u',s);rl();}
 }).catch(function(){});

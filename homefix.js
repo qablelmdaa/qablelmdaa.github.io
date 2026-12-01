@@ -77,7 +77,6 @@ var css='.qkwa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;ba
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
 var busy=false;
 function fix(){if(busy)return;var n=out.querySelector('.pv-note');if(!n||out.querySelector('.rc')||n.querySelector('.qkwa'))return;
- if(/\.\.\.|…/.test(n.textContent))return;
  var cash=(document.getElementById('devCash').value||'').replace(/[^0-9]/g,'');
  var msg='أهلاً، الكاش اللي معايا '+(cash?Number(cash).toLocaleString('en-US')+' جنيه':'')+' ومفيش وحدة بيغطيها في الحاسبة. ممكن تقترحلي بدائل؟';
  busy=true;var a=document.createElement('a');a.className='qkwa';a.target='_blank';a.rel='noopener';a.href='https://wa.me/201035296292?text='+encodeURIComponent(msg);a.textContent='\u2706 '+(EN?'Chat on WhatsApp':'كلمنا واتساب');

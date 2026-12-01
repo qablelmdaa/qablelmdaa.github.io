@@ -72,7 +72,7 @@ document.getElementById('qfGo').onclick=function(){var n=document.getElementById
  window.addEventListener('hashchange',go);setTimeout(go,300);})();
 
 /* WhatsApp button inside the "cash covers nothing" message */
-(function(){var out=document.getElementById('devOut');if(!out)return;
+(function(){var EN=localStorage.getItem('qk_lang')==='en';var out=document.getElementById('devOut');if(!out)return;
 var css='.qkwa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#25d366;color:#fff!important;border-radius:12px;padding:11px 18px;font:800 15px Changa;text-decoration:none}.qkwabox{display:block}';
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
 var busy=false;

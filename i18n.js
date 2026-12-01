@@ -12,6 +12,9 @@ var css='.lsw{border:1.5px solid #1f3b63;background:#fff;color:#1f3b63;border-ra
 +'html.en .badge{right:auto;left:10px}html.en .dlogo{right:auto;left:10px}html.en .vcard .ico{left:auto;right:10px}'
 +'html.en h1,html.en .ptitle{font-family:Lalezar,Changa,sans-serif}'
 +'html.i18n-wait body{visibility:hidden}'
++'#qkOv{display:none;position:fixed;inset:0;z-index:998;background:rgba(246,240,226,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}'
++'body.qk-gate #qkOv{display:block}body.qk-gate{overflow:hidden}'
++'body.qk-gate #gate{position:fixed!important;left:50%;top:4vh;transform:translateX(-50%);width:min(92vw,440px);max-height:92vh;overflow:auto;z-index:999;margin:0!important;animation:none!important;order:0!important;grid-column:auto!important;box-shadow:0 18px 50px rgba(31,59,99,.35)}'
 +'@media(min-width:900px){'
 +'html{background:#f6f0e2}'
 +':root{--w:1180px}body:has(#hs){--w:1000px}body{max-width:var(--w)}.hs{height:440px;margin:0;border-radius:16px;overflow:hidden}'
@@ -220,6 +223,15 @@ function addToggle(){
  else if(nav){nav.appendChild(b);}
  else{b.style.cssText='position:fixed;top:10px;left:10px;z-index:50';document.body.appendChild(b);}
 }
+
+/* lead-form modal: the page behind stays blurred until the form is sent */
+function gateChk(){
+ var g=document.getElementById('gate'),b=document.body;if(!g||!b)return;
+ var show=getComputedStyle(g).display!=='none'&&!!document.getElementById('out')&&document.getElementById('out').style.display!=='none';
+ if(show&&!document.getElementById('qkOv')){var o=document.createElement('div');o.id='qkOv';b.appendChild(o);}
+ if(show&&g.parentNode!==b)b.appendChild(g);
+ b.classList.toggle('qk-gate',show);
+}
 function start(){
  addToggle();
  if(EN){document.title=tr(document.title);}
@@ -233,6 +245,8 @@ function start(){
   });}finally{busy=false;}
  });
  mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','value']});
+
+ setInterval(gateChk,120);
  H.className=H.className.replace(' i18n-wait','');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

@@ -66,3 +66,7 @@ document.getElementById('qfGo').onclick=function(){var n=document.getElementById
  postLead(n,ph,'طلب تمويل | '+(u||'غير محدد'),'تمويل');
  document.getElementById('qfF').style.display='none';document.getElementById('qfOk').style.display='block';};}
 })();
+
+(function(){function go(){var h=location.hash;if(h==='#calc'&&window.tab){window.tab(2);var c=document.querySelector('.qkcard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});}
+ else if(h==='#finance'){var s=document.querySelector('.strip');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});var o=document.getElementById('qfOpen');if(o)setTimeout(function(){o.click();},400);}}
+ window.addEventListener('hashchange',go);setTimeout(go,300);})();

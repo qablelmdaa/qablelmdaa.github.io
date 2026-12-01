@@ -109,7 +109,7 @@ footer .sig{font-family:'Aref Ruqaa',serif;font-size:20px;color:var(--navy);marg
 <input id="sInst" inputmode="numeric" placeholder="القسط (جنيه)">
 <input id="sCnt" inputmode="numeric" placeholder="عدد الأقساط المتبقية">
 <input id="sPer" placeholder="القسط كل كام شهر (1 / 3 / 6 / 12)">
-<input id="sPrice" inputmode="numeric" placeholder="السعر اللي عايزه (جنيه)">
+<input id="sPrice" readonly inputmode="numeric" placeholder="السعر النهائي (بيتحسب لوحده: المقدم + الأقساط)" style="background:#f3ead4">
 <button class="btn" id="sGo">ابعت للمراجعة</button><div id="sMsg" style="font-size:13px;margin-top:10px;color:var(--navy)"></div></div>
 <div class="card" id="sOk" style="display:none"><h3>اتبعت للمراجعة ✅</h3><div class="sub">طلبك دلوقتي «قيد المراجعة». هنراجعه ونرد عليك بالقبول أو الرفض.</div></div>
 <footer><div class="sig">قبل الإمضا … غير بعدها</div></footer>
@@ -120,8 +120,8 @@ function ar(s){return s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧�
 document.getElementById('sGo').onclick=function(){
  var p=ar(v('sPhone')).replace(/[\s\-\(\)+]/g,'');if(p.indexOf('0020')===0)p='0'+p.slice(4);else if(p.indexOf('20')===0&&p.length===12)p='0'+p.slice(2);
  if(!v('sName')||!/^01[0125][0-9]{8}$/.test(p)){document.getElementById('sMsg').textContent='اكتب اسمك وموبايل مصري صحيح.';return;}
- if(!v('sComp')||!v('sPrice')){document.getElementById('sMsg').textContent='اكتب اسم الكمبوند والسعر.';return;}
+ if(!v('sComp')||!v('sPrice')){document.getElementById('sMsg').textContent='اكتب اسم الكمبوند والمقدم.';return;}
  var t='طلب بيع وحدة (قيد المراجعة) | '+v('sComp')+' - '+v('sCity')+' | '+v('sType')+' '+v('sArea')+'م، '+v('sRooms')+' غرف، استلام: '+v('sRcv')+' | اتدفع: '+v('sPaid')+' | مقدم: '+v('sDown')+' | قسط: '+v('sInst')+' x '+v('sCnt')+' كل '+v('sPer')+' شهر | السعر المطلوب: '+v('sPrice');
  try{fetch(LEADS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'name='+encodeURIComponent(v('sName'))+'&phone='+encodeURIComponent('2'+p)+'&intent='+encodeURIComponent(t)+'&source='+encodeURIComponent('بيع وحدة - قيد المراجعة')+'&strict=1'});}catch(e){}
  document.getElementById('sf').style.display='none';document.getElementById('sOk').style.display='block';window.scrollTo(0,0);};
-</script><script>['sPaid','sDown','sInst','sPrice'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener('input',function(){var v=el.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[^0-9.]/g,''),dot=v.indexOf('.'),ip=dot<0?v:v.slice(0,dot),fp=dot<0?'':v.slice(dot);el.value=ip.replace(/\B(?=(\d{3})+(?!\d))/g,',')+fp;});});</script></body></html>
+</script><script>['sPaid','sDown','sInst','sPrice'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener('input',function(){var v=el.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[^0-9.]/g,''),dot=v.indexOf('.'),ip=dot<0?v:v.slice(0,dot),fp=dot<0?'':v.slice(dot);el.value=ip.replace(/\B(?=(\d{3})+(?!\d))/g,',')+fp;});});</script><script>/*qkPriceCalc*/(function(){function n(id){var e=document.getElementById(id);return parseFloat(String(e.value).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[^0-9.]/g,""))||0;}function c(){var d=n("sDown"),i=n("sInst"),k=Math.round(n("sCnt"));var p=d+i*k;document.getElementById("sPrice").value=p>0?Math.round(p).toString().replace(/\B(?=(\d{3})+(?!\d))/g,","):"";}["sDown","sInst","sCnt"].forEach(function(id){var e=document.getElementById(id);e.addEventListener("input",c);e.addEventListener("change",c);});})();</script></body></html>

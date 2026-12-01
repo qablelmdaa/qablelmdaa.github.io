@@ -70,3 +70,16 @@ document.getElementById('qfGo').onclick=function(){var n=document.getElementById
 (function(){function go(){var h=location.hash;if(h==='#calc'&&window.tab){window.tab(2);var c=document.querySelector('.qkcard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});}
  else if(h==='#finance'){var s=document.querySelector('.strip');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});var o=document.getElementById('qfOpen');if(o)setTimeout(function(){o.click();},400);}}
  window.addEventListener('hashchange',go);setTimeout(go,300);})();
+
+/* WhatsApp button inside the "cash covers nothing" message */
+(function(){var out=document.getElementById('devOut');if(!out)return;
+var css='.qkwa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#25d366;color:#fff!important;border-radius:12px;padding:11px 18px;font:800 15px Changa;text-decoration:none}.qkwabox{display:block}';
+var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+var busy=false;
+function fix(){if(busy)return;var n=out.querySelector('.pv-note');if(!n||out.querySelector('.rc')||n.querySelector('.qkwa'))return;
+ if(/\.\.\.|…/.test(n.textContent))return;
+ var cash=(document.getElementById('devCash').value||'').replace(/[^0-9]/g,'');
+ var msg='أهلاً، الكاش اللي معايا '+(cash?Number(cash).toLocaleString('en-US')+' جنيه':'')+' ومفيش وحدة بيغطيها في الحاسبة. ممكن تقترحلي بدائل؟';
+ busy=true;var a=document.createElement('a');a.className='qkwa';a.target='_blank';a.rel='noopener';a.href='https://wa.me/201035296292?text='+encodeURIComponent(msg);a.textContent='\u2706 '+(EN?'Chat on WhatsApp':'كلمنا واتساب');
+ var w=document.createElement('div');w.className='qkwabox';w.appendChild(a);n.appendChild(w);busy=false;}
+new MutationObserver(fix).observe(out,{childList:true,subtree:true,characterData:true});})();

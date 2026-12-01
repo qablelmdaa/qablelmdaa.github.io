@@ -177,12 +177,12 @@ var D=[
 ['محلات وأستوديوهات وإدارية، مع العائد المتوقع للإيجار.','Shops, studios and offices, with the expected rental return.'],
 ['رسوم إضافية: صيانة 310,000 + مرافق 155,000 + تنازل 310,000 (إجمالي 775,000 ج)','Extra fees: maintenance 310,000 + utilities 155,000 + transfer 310,000 (total 775,000 EGP)'],
 ['المتبقي بعد الكاش 520,000 ج على أقساط ربع سنوية','Remaining after cash: 520,000 EGP in quarterly installments'],
-['أرقام تقديرية','Estimated figures'],['اكتب اسم الكمبوند والسعر.','Enter the compound name and the price.'],
+['أرقام تقديرية','Estimated figures'],['اكتب اسم الكمبوند والمقدم.','Enter the compound name and the down payment.'],
 ['أهلاً، عايز أعرف تفاصيل أكتر عن:','Hello, I want to know more about:'],
 ['استثمار عقاري','Real estate investment'],['مشروع','Project'],['ملف','File'],
 ['مهتم بـ','Interested in'],['كل','every'],['اختار المطوّر وشوف مشاريعه ووحداته.','Choose a developer and see its projects and units.'],['شوف الوحدات','See the units'],['احسب','Calculate'],['ابعتلي شيت الإكسل واتساب','Send me the Excel sheet on WhatsApp'],['بعائد إيجار','With rental yield'],['الإيجار والقسط','Rent and installment'],['وحدات','Units'],['الإيجار هيغطي القسط؟','Will rent cover the installment?'],
 ['ربع سنوي','quarterly'],['نصف سنوي','every 6 months'],['شهري','monthly'],['سنوي','yearly'],['بعد','after'],['سعر الوحدة','Unit price'],['سعر','Price'],['إيجار','Rent'],['بفلوس النهاردة','in today\'s money'],['قيد المراجعة','under review'],['اللي دفعته','what you paid'],['إجمالي','Total'],
-['مثال:','e.g.'],['صف أول النادي','first row on the club'],['دور خامس','5th floor'],['استلام خلال سنة','Delivery within a year'],['استلام يونيو','Delivery June'],['استلام','Delivery'],['حمام','bathroom'],['غرف','bedrooms'],['أكتوبر','October'],
+['السعر النهائي (بيتحسب لوحده: المقدم + الأقساط)','Final price (calculated: down payment + installments)'],['اكتب اسم الكمبوند والمقدم.','Enter the compound name and the down payment.'],['مثال:','e.g.'],['صف أول النادي','first row on the club'],['دور خامس','5th floor'],['استلام خلال سنة','Delivery within a year'],['استلام يونيو','Delivery June'],['استلام','Delivery'],['حمام','bathroom'],['غرف','bedrooms'],['أكتوبر','October'],
 ['م²','m²'],['ج','EGP'],['جنيه','EGP'],['مليون','million'],['أكتر','more'],['إلى','to'],['على','on'],['في','in']
 ];
 D.forEach(function(p){p[0]=dig(p[0]).replace(/،/g,',').replace(/؟/g,'?');});

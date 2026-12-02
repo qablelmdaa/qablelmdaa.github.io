@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>خريطة المشروعات | قبل الإمضا</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Changa:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#f6f0e2;--navy:#1f3b63;--orange:#e8772e;--line:#e4dac2}
@@ -14,53 +16,52 @@
 .pn .x{position:absolute;top:8px;inset-inline-start:10px;border:0;background:none;font-size:24px;color:var(--navy);cursor:pointer}
 .pn img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
 .pn .lb{font-size:12px;font-weight:800;color:var(--orange);margin:8px 0 4px}
-.pn .btn{display:inline-block;margin-top:10px;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:9px 14px;font-weight:800;font-size:14px}
-.pn .btn.o{background:var(--orange)}.pn .pl{cursor:zoom-in}.pn .btn{border:0;font-family:inherit;cursor:pointer}.pn .wa{background:#1f9d55}.lb2{position:fixed;inset:0;z-index:3000;background:rgba(20,30,48,.98);display:none;flex-direction:column}.lb2.on{display:flex}.lb2 .tb{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px}.lb2 .tb button{border:0;border-radius:10px;background:#fffdf7;color:var(--navy);font:800 20px 'Changa';width:46px;height:42px;cursor:pointer}.lb2 .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}.lb2 img{width:100%;max-width:none;display:block;margin:0 auto;background:#fff}
+.pn .btn{display:inline-block;margin-top:10px;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:10px;padding:9px 14px;font-weight:800;font-size:14px;border:0;font-family:inherit;cursor:pointer}
+.pn .btn.o{background:var(--orange)}.pn .wa{background:#1f9d55}.pn .pl{cursor:zoom-in}
 .cnt{position:fixed;z-index:999;bottom:22px;inset-inline-start:12px;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px}
+.tg{position:fixed;z-index:999;top:68px;inset-inline-start:56px;background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font:800 13px 'Changa';color:var(--navy);cursor:pointer}
 .leaflet-container{font-family:'Changa',sans-serif}
-@media(max-width:600px){.pn{top:auto;bottom:0;inset-inline-end:0;inset-inline-start:0;width:100%;border-radius:16px 16px 0 0;max-height:70%}.cnt{bottom:auto;top:66px;inset-inline-start:auto;inset-inline-end:12px}}
+.lb2{position:fixed;inset:0;z-index:3000;background:rgba(20,30,48,.98);display:none;flex-direction:column}.lb2.on{display:flex}
+.lb2 .tb{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px}.lb2 .tb button{border:0;border-radius:10px;background:#fffdf7;color:var(--navy);font:800 20px 'Changa';width:46px;height:42px;cursor:pointer}
+.lb2 .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}.lb2 img{max-width:none;display:block;margin:0 auto;background:#fff}
+@media(max-width:600px){.pn{top:auto;bottom:0;inset-inline-end:0;inset-inline-start:0;width:100%;border-radius:16px 16px 0 0;max-height:70%}.cnt{bottom:auto;top:66px;inset-inline-start:auto;inset-inline-end:12px}.tg{top:108px;inset-inline-start:12px}}
 </style></head><body>
 <div class="bar"><a class="logo" href="index.html">قبل الإمضا</a><b id="ttl"></b><button class="lsw" id="lsw"></button></div>
-<div id="map"></div><div class="cnt" id="cnt"></div>
+<div id="map"></div><div class="cnt" id="cnt"></div><button class="tg" id="tg"></button>
 <div class="pn" id="pn"><button class="x" id="px">×</button><h3 id="pname"></h3><div class="dv" id="pdev"></div><div id="pbody"></div></div>
 <div class="lb2" id="lb2"><div class="tb"><button id="zi">+</button><button id="zo">−</button><button id="zx">×</button></div><div class="sc"><img id="lbi" alt=""></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="map-data.js?v=20261202a"></script>
 <script>
 var EN=false;try{EN=localStorage.getItem('qk_lang')==='en';}catch(e){}
-var T=EN?{t:'Projects map',mp:'Master plan',open:'View full size',cta:'Ask about this project',cnt:' projects',sw:'عربي',msg:'Hi, I would like to ask about the project: '}:{t:'خريطة المشروعات',mp:'الماستر بلان',open:'شوف بالحجم الكامل',cta:'اسأل عن المشروع',cnt:' مشروع',sw:'EN',msg:'السلام عليكم، عايز أسأل عن مشروع: '};
+var T=EN?{t:'Projects map',mp:'Master plan',open:'View full size',cta:'Ask about this project',cnt:' projects',sw:'عربي',msg:'Hi, I would like to ask about the project: ',tg:'Plans on map',go:'Show plan on map'}:{t:'خريطة المشروعات',mp:'الماستر بلان',open:'شوف بالحجم الكامل',cta:'اسأل عن المشروع',cnt:' مشروع',sw:'EN',msg:'السلام عليكم، عايز أسأل عن مشروع: ',tg:'المخطط على الخريطة',go:'اعرض المخطط على الخريطة'};
 document.documentElement.lang=EN?'en':'ar';document.documentElement.dir=EN?'ltr':'rtl';document.title=T.t+' | '+(EN?'Before You Sign':'قبل الإمضا');
 document.getElementById('ttl').textContent=T.t;document.querySelector('.logo').textContent=EN?'Before You Sign':'قبل الإمضا';
 document.getElementById('lsw').textContent=T.sw;document.getElementById('lsw').onclick=function(){try{localStorage.setItem('qk_lang',EN?'ar':'en');}catch(e){}location.reload();};
-/* lat/lon from OpenStreetMap; plan = self-hosted copy of the developer's published master plan; src = internal source URL, never displayed */
-var P=[
-{n:'أليكس ويست',e:'Alex West',d:'تشييد / Tasheed',de:'Tasheed',c:'الإسكندرية',ce:'Alexandria',lat:31.06677,lon:29.72487,src:'https://alexwestegypt.com/master-plan/',plan:'map-img/alex-west.webp'},
-{n:'مروج جرين سيتي (سموحة)',e:'Muruj Green City, Smouha',d:'تشييد',de:'Tasheed',c:'الإسكندرية',ce:'Alexandria',lat:31.2066,lon:29.9654,src:'https://www.tasheedegypt.com/en/projects/46',plan:''},
-{n:'المنتزه هايتس (السيوف)',e:'Montazah Heights (El Seyouf)',d:'المتحدة للإسكان والتعمير',de:'United Housing & Development',c:'الإسكندرية',ce:'Alexandria',lat:31.2365,lon:29.9909,src:'https://united-housing.com/',plan:''},
-{n:'سولي كوست',e:'Soly Coast',d:'سيف للتطوير',de:'Seif Developments',c:'الساحل الشمالي',ce:'North Coast',lat:30.8215,lon:29.1715,src:'https://www.seifdevelopments.com/',plan:''},
-{n:'مراسي',e:'Marassi',d:'إعمار مصر',de:'Emaar Misr',c:'الساحل الشمالي',ce:'North Coast',lat:30.9703,lon:28.7524,src:'https://www.emaarmisr.com/our-communities/marassi-north-coast/',plan:'map-img/marassi.webp',psrc:'https://www.nawy.com/compound/5-marassi'},
-{n:'ميفيدا',e:'Mivida',d:'إعمار مصر',de:'Emaar Misr',c:'القاهرة الجديدة',ce:'New Cairo',lat:30.00577,lon:31.53771,src:'https://www.emaarmisr.com/our-communities/mivida-new-cairo/',plan:'map-img/mivida.webp',psrc:'https://www.nawy.com/compound/6-mivida'},
-{n:'أب تاون كايرو',e:'Uptown Cairo',d:'إعمار مصر',de:'Emaar Misr',c:'القاهرة (المقطم)',ce:'Cairo (Mokattam)',lat:30.0256,lon:31.2950,src:'https://www.emaarmisr.com/our-communities/uptown-cairo/',plan:'map-img/uptown-cairo.webp',psrc:'https://www.nawy.com/compound/4-uptown-cairo'},
-{n:'مدينتي',e:'Madinaty',d:'مجموعة طلعت مصطفى',de:'Talaat Moustafa Group',c:'القاهرة الجديدة',ce:'New Cairo',lat:30.0917,lon:31.6238,src:'https://talaatmoustafa.com/communities/madinaty-new-cairo/',plan:'map-img/madinaty.webp',psrc:'https://www.nawy.com/compound/299-madinaty'},
-{n:'فيليت (سوديك)',e:'SODIC Villette',d:'سوديك',de:'SODIC',c:'القاهرة الجديدة',ce:'New Cairo',lat:30.02018,lon:31.54692,src:'https://www.sodic.com/our-developments',plan:''},
-{n:'هايد بارك القاهرة الجديدة',e:'Hyde Park New Cairo',d:'هايد بارك',de:'Hyde Park Developments',c:'القاهرة الجديدة',ce:'New Cairo',lat:29.9690,lon:31.5430,src:'https://hydeparkdevelopment.net/en/projects/hyde-park-new-cairo/',plan:''},
-{n:'سراي',e:'Sarai',d:'مدينة مصر',de:'Madinet Masr',c:'القاهرة الجديدة',ce:'New Cairo',lat:30.0879,lon:31.6994,src:'https://madinetmasr.com/ar/projects/sarai/residential/sarai-royal-residence',plan:''},
-{n:'بالم هيلز أكتوبر',e:'Palm Hills October',d:'بالم هيلز',de:'Palm Hills Developments',c:'الشيخ زايد / 6 أكتوبر',ce:'Sheikh Zayed / 6th of October',lat:30.01397,lon:31.02651,src:'https://palm-hills-development.com/en/',plan:'map-img/palm-hills-october.webp',psrc:'https://www.nawy.com/compound/61-palm-hills-october'},
-{n:'إل مونتي جلالة',e:'Il Monte Galala',d:'تطوير مصر',de:'Tatweer Misr',c:'العين السخنة',ce:'Ain Sokhna',lat:29.499,lon:32.412,src:'https://www.ilmontegalala.co/explore',plan:'map-img/il-monte-galala.webp'}
-];
-var map=L.map('map',{zoomControl:true}).setView([29.6,31.2],6);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-var ic=L.divIcon({className:'',html:'<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e8772e;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)"></div>',iconSize:[26,26],iconAnchor:[13,26]});
+/* P rows: i id, n/e names, d developer, a/ae area, lat/lon, m has plan image (map-img/<i>.webp), b overlay bounds [s,w,n,e], q fit quality (1 fitted to footprint). Sources are internal (map-sources) and never shown. */
+var map=L.map('map',{zoomControl:true}).setView([27,30.5],6);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+var ic=L.divIcon({className:'',html:'<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e8772e;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)"></div>',iconSize:[22,22],iconAnchor:[11,22]});
 var pn=document.getElementById('pn');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function show(p){document.getElementById('pname').textContent=EN?p.e:p.n;document.getElementById('pdev').textContent=(EN?p.de:p.d)+' · '+(EN?p.ce:p.c);
- var h='';if(p.plan){h+='<div class="lb">'+T.mp+'</div><img class="pl" id="plimg" src="'+esc(p.plan)+'" alt="'+esc(T.mp)+'"><button class="btn o" id="plbtn" type="button">'+T.open+'</button> ';}
+function img(p){return 'map-img/'+p.i+'.webp';}
+function show(p){document.getElementById('pname').textContent=EN?p.e:p.n;document.getElementById('pdev').textContent=p.d+' · '+(EN?p.ae:p.a);
+ var h='';if(p.m){h+='<div class="lb">'+T.mp+'</div><img class="pl" id="plimg" src="'+img(p)+'" alt="'+esc(T.mp)+'"><button class="btn o" id="plbtn" type="button">'+T.open+'</button> ';if(p.b)h+='<button class="btn" id="gobtn" type="button">'+T.go+'</button> ';}
  h+='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/201035296292?text='+encodeURIComponent(T.msg+(EN?p.e:p.n))+'">'+T.cta+'</a>';
- document.getElementById('pbody').innerHTML=h;pn.classList.add('on');if(p.plan){var op=function(){openLb(p.plan,EN?p.e:p.n);};document.getElementById('plimg').onclick=op;document.getElementById('plbtn').onclick=op;}}
+ document.getElementById('pbody').innerHTML=h;pn.classList.add('on');
+ if(p.m){var op=function(){openLb(img(p),EN?p.e:p.n);};document.getElementById('plimg').onclick=op;document.getElementById('plbtn').onclick=op;var g=document.getElementById('gobtn');if(g)g.onclick=function(){if(window.innerWidth<=600)pn.classList.remove('on');map.flyToBounds([[p.b[0],p.b[1]],[p.b[2],p.b[3]]],{duration:.8,maxZoom:17});};}}
 var zl=100;function setz(v){zl=Math.max(100,Math.min(500,v));var i=document.getElementById('lbi'),sc=i.parentNode,r=(i.naturalWidth||1)/(i.naturalHeight||1),w0=Math.min(sc.clientWidth,sc.clientHeight*r);i.style.width=(w0*zl/100)+'px';}
 function openLb(u,a){var i=document.getElementById('lbi');i.onload=function(){setz(100);};i.src=u;i.alt=a;document.getElementById('lb2').classList.add('on');setz(100);}
 document.getElementById('zi').onclick=function(){setz(zl+50);};document.getElementById('zo').onclick=function(){setz(zl-50);};document.getElementById('zx').onclick=function(){document.getElementById('lb2').classList.remove('on');};
-var b=[];P.forEach(function(p){var m=L.marker([p.lat,p.lon],{icon:ic,title:EN?p.e:p.n}).addTo(map);m.on('click',function(){show(p);map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),11),{duration:.6});});b.push([p.lat,p.lon]);});
-map.fitBounds(b,{padding:[40,40]});
+var cl=L.markerClusterGroup({maxClusterRadius:45,showCoverageOnHover:false});var all=[];
+P.forEach(function(p){var m=L.marker([p.lat,p.lon],{icon:ic,title:EN?p.e:p.n});m.on('click',function(){show(p);if(map.getZoom()<11)map.flyTo([p.lat,p.lon],11,{duration:.6});});cl.addLayer(m);all.push([p.lat,p.lon]);});
+map.addLayer(cl);if(all.length)map.fitBounds(all,{padding:[40,40]});
+/* plan overlays: shown on the map when the visitor zooms into a project's area */
+var ov={},on=true,tg=document.getElementById('tg');tg.textContent=T.tg+' ✓';
+tg.onclick=function(){on=!on;tg.textContent=T.tg+(on?' ✓':'');upd();};
+function upd(){var z=map.getZoom(),vb=map.getBounds().pad(.2);P.forEach(function(p){if(!p.b||!p.m)return;var want=on&&z>=14&&vb.intersects([[p.b[0],p.b[1]],[p.b[2],p.b[3]]]);if(want&&!ov[p.i]){ov[p.i]=L.imageOverlay(img(p),[[p.b[0],p.b[1]],[p.b[2],p.b[3]]],{opacity:.88,interactive:false}).addTo(map);}else if(!want&&ov[p.i]){map.removeLayer(ov[p.i]);delete ov[p.i];}});}
+map.on('zoomend moveend',upd);upd();
 document.getElementById('px').onclick=function(){pn.classList.remove('on');};
 document.getElementById('cnt').textContent=P.length+T.cnt;
 </script></body></html>

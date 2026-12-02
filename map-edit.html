@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>plan placement</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>html,body{margin:0;height:100%}#map{position:fixed;inset:0}
+#info{position:fixed;top:8px;left:8px;z-index:1000;background:#fff;padding:8px 10px;font:12px/1.5 monospace;max-width:390px;border:1px solid #999;border-radius:6px}
+#info textarea{width:100%;height:56px;font:11px monospace;margin-top:4px}</style></head><body>
+<div id="map"></div><div id="info"><div id="nm"></div><div id="mpp"></div><textarea id="cj" readonly></textarea></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="imgrot.js"></script>
+<script src="edit-data.js"></script>
+<script>
+var q=new URLSearchParams(location.search), id=q.get('id'), op=parseFloat(q.get('op')||'0.85');
+var p=null;E.forEach(function(x){if(String(x.i)===id)p=x;});
+if(!p){document.getElementById('nm').textContent='id not found: '+id;}
+var map=L.map('map').setView([p.lat,p.lon],16);
+L.tileLayer('https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:19,attribution:'Imagery (c) Esri'}).addTo(map);
+L.tileLayer('https://services.arcgisonline.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:19}).addTo(map);
+L.marker([p.lat,p.lon]).addTo(map);
+var fb=[];
+if(p.g){var ll=p.g.map(function(x){return [x[1],x[0]];});L.polygon(ll,{color:'#e8000d',weight:2,fill:false,dashArray:'6 4'}).addTo(map);fb=fb.concat(ll);}
+function defc(){if(p.c)return p.c;
+ if(p.b)return [[p.b[2],p.b[1]],[p.b[2],p.b[3]],[p.b[0],p.b[1]]];
+ if(p.g){var lats=p.g.map(function(x){return x[1]}),lons=p.g.map(function(x){return x[0]});
+  return [[Math.max.apply(null,lats),Math.min.apply(null,lons)],[Math.max.apply(null,lats),Math.max.apply(null,lons)],[Math.min.apply(null,lats),Math.min.apply(null,lons)]];}
+ var la=p.lat*Math.PI/180,w=400,h=400,dl=w/(111320*Math.cos(la)),da=h/110574;
+ return [[p.lat+da/2,p.lon-dl/2],[p.lat+da/2,p.lon+dl/2],[p.lat-da/2,p.lon-dl/2]];}
+var cs=(q.get('c')||'').split(',').map(Number);
+var c=(cs.length===6&&cs.every(function(v){return isFinite(v)}))?[[cs[0],cs[1]],[cs[2],cs[3]],[cs[4],cs[5]]]:defc();
+L.imageOverlay.rotated('map-img/'+p.i+'.webp',c[0],c[1],c[2],{opacity:op,interactive:false}).addTo(map);
+var cols=['#ff0000','#00c853','#2962ff'],labs=['TL','TR','BL'];
+c.forEach(function(pt,i){L.circleMarker(pt,{radius:4,color:cols[i],fillOpacity:1}).addTo(map).bindTooltip(labs[i],{permanent:true,direction:'top'});});
+var r6=c.map(function(pt){return [+pt[0].toFixed(6),+pt[1].toFixed(6)];});
+document.getElementById('cj').value='"c":'+JSON.stringify(r6)+'   url: '+r6[0]+','+r6[1]+','+r6[2];
+document.getElementById('nm').textContent=p.i+' | '+(p.n||'');
+function mpp(){var z=map.getZoom(),la=map.getCenter().lat*Math.PI/180;document.getElementById('mpp').textContent='z'+z+' | '+(156543.03*Math.cos(la)/Math.pow(2,z)).toFixed(2)+' m/px';}
+map.on('zoomend',mpp);
+fb=fb.concat(c);map.fitBounds(fb,{padding:[50,50]});mpp();
+</script></body></html>

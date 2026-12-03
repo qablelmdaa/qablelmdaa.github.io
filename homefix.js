@@ -83,3 +83,13 @@ function fix(){if(busy)return;var n=out.querySelector('.pv-note');if(!n||out.que
  busy=true;var a=document.createElement('a');a.className='qkwa';a.target='_blank';a.rel='noopener';a.href='https://wa.me/201035296292?text='+encodeURIComponent(msg);a.textContent='\u2706 '+(EN?'Chat on WhatsApp':'كلمنا واتساب');
  var w=document.createElement('div');w.className='qkwabox';w.appendChild(a);n.appendChild(w);busy=false;}
 new MutationObserver(fix).observe(out,{childList:true,subtree:true,characterData:true});})();
+
+/*qkMapCard*/(function(){try{
+if(document.getElementById('qkmapcard'))return;
+var dr=document.getElementById('devRow');if(!dr)return;
+var sec=dr.closest('.sec');if(!sec)return;
+var EN=localStorage.getItem('qk_lang')==='en';
+var w=document.createElement('div');w.className='sec';w.id='qkmapcard';
+w.innerHTML='<a class="promo" href="map.html" style="background:linear-gradient(135deg,#1f3b63,#2c5083);flex:none;width:100%"><b>'+(EN?'Maps':'الخريطة')+'</b><span>'+(EN?'All projects on a satellite map':'كل المشاريع على خريطة بالقمر الصناعي')+'</span></a>';
+sec.parentNode.insertBefore(w,sec.nextSibling);
+}catch(e){}})();

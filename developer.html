@@ -119,16 +119,17 @@ if(q&&DEVELOPERS[+q[1]]){var i=+q[1],d=DEVELOPERS[i];document.title='قبل ال
  h+='<div class="dhero" style="background:'+bg(i)+'"><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+d.note+'</div></div></div>';
  h+='<div class="sec"><a class="bk" href="developer.html">← كل المطوّرين</a><h2 style="display:block">المشروع: '+nh(i)+'</h2>';
  if(d.noCash){
-  var byT={},ord=[],minp2=Infinity,maxY=0;
-  d.units.forEach(function(u){var k=u.type||u.label; if(!byT[k]){byT[k]=[];ord.push(k);} byT[k].push(u); if(u.price<minp2)minp2=u.price; var y=u.years||d.years; if(y>maxY)maxY=y;});
-  h+='<div class="pu"><div class="nm">الغرفة بتبدأ من '+fmt(minp2)+' ج</div>'+
-   '<div class="r2"><span>المقدم</span><b>'+d.down+'% (يبدأ من '+fmt(Math.round(minp2*d.down/100))+' ج)</b></div>'+
-   '<div class="r2"><span>التقسيط</span><b>حتى '+maxY+' سنين</b></div>'+
-   '<table style="width:100%;font-size:13px;border-collapse:collapse;margin:12px 0 4px"><tr style="color:#7a705a"><td style="padding:6px 4px">النوع</td><td style="padding:6px 4px">يبدأ من</td><td style="padding:6px 4px">المقدم '+d.down+'%</td></tr>'+
-   ord.map(function(k){var mny=Math.min.apply(null,byT[k].map(function(u){return u.price;}));
-     return '<tr style="border-top:1px solid #e4dac2"><td style="padding:8px 4px">'+k+'</td><td style="padding:8px 4px">'+fmt(mny)+' ج</td><td style="padding:8px 4px">'+fmt(Math.round(mny*d.down/100))+' ج</td></tr>';}).join('')+
-   '</table><div style="font-size:12.5px;color:#7a705a;margin:2px 0 10px">فيه كمان وحدات ٤ غرف — السعر بالتواصل.</div>'+
-   '<a class="wa" href="https://wa.me/201035296292?text='+encodeURIComponent('عايز أعرف تفاصيل المنتزه هايتس')+'">واتساب عن المشروع</a></div>';
+  var byT={},ord=[],maxY=0;
+  d.units.forEach(function(u){var k=u.type||u.label; if(!byT[k]){byT[k]=[];ord.push(k);} byT[k].push(u); var y=u.years||d.years; if(y>maxY)maxY=y;});
+  ord.forEach(function(k){
+   var mny=Math.min.apply(null,byT[k].map(function(u){return u.price;})),dn=Math.round(mny*d.down/100);
+   h+='<div class="pu"><div class="nm">'+k+'</div>'+
+    '<div class="r2"><span>السعر يبدأ من</span><b>'+fmt(mny)+' ج</b></div>'+
+    '<div class="r2"><span>المقدم '+d.down+'%</span><b>يبدأ من '+fmt(dn)+' ج</b></div>'+
+    '<div class="r2"><span>خطة السداد</span><b>حتى '+maxY+' سنوات تقسيط</b></div>'+
+    '<a class="wa" href="https://wa.me/201035296292?text='+encodeURIComponent('عايز أعرف تفاصيل '+k+' في المنتزه هايتس')+'">واتساب عن الوحدة</a></div>';
+  });
+  h+='<div style="font-size:12.5px;color:#7a705a;margin:6px 0 10px">فيه كمان وحدات ٤ غرف — السعر بالتواصل.</div>';
  }else{
   h+=d.units.slice().sort(function(a,b){return a.price-b.price;}).map(function(u){var dp=(u.down==null?d.down:u.down),dn=u.price*dp/100;
    var msg='عايز أعرف تفاصيل '+u.label+' في '+NM[i];

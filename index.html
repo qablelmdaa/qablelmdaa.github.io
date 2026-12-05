@@ -256,20 +256,21 @@ function devPick(){
       return '<div class="rc"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div><div class="u">'+x.u.label+' · '+fmt(x.u.price)+' ج</div><div class="cmp"><div class="col"><div class="hd">كاش عند المطوّر</div><div class="k">الخصم</div><div class="v">'+x.d.cd+'%</div><div class="k">تدفع</div><div class="v">'+fmt(cp)+'</div><div class="k">يفضلك</div><div class="v">'+fmt(C-cp)+'</div></div><div class="col me"><div class="hd">فكرتنا: مقدم + استثمار</div><div class="k">المقدم</div><div class="v">'+fmt(x.r.down)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(x.r.inst)+'</div><div class="k">يفضلك في الآخر</div><div class="v">'+fmt(x.r.leftover)+'</div></div></div></div>'; }).join('');
   }
   function planCards(){
-    var d0=null,mn=Infinity,maxY=0;
-    plans.forEach(function(x){
-      if(!d0) d0=x.d;
-      if(x.u.price<mn) mn=x.u.price;
-      if(x.yrs>maxY) maxY=x.yrs;
+    if(!plans.length) return '';
+    var d0=plans[0].d,byT={},ord=[];
+    plans.forEach(function(x){var k=x.u.type||x.u.label; if(!byT[k]){byT[k]=[];ord.push(k);} byT[k].push(x);});
+    var h='';
+    ord.forEach(function(k){
+      var rows=byT[k],mn=Math.min.apply(null,rows.map(function(x){return x.u.price;})),maxY=0;
+      rows.forEach(function(x){if(x.yrs>maxY)maxY=x.yrs;});
+      var dp=d0.down,mind=Math.round(mn*dp/100);
+      if(mind>C) return;
+      h+='<div class="rc" style="margin-bottom:12px"><div class="t"><span class="n">'+d0.name+'</span><span class="a">'+k+'</span></div>'+
+        '<div class="u" style="font-size:15px">السعر يبدأ من '+fmt(mn)+' ج</div>'+
+        '<div class="sub" style="margin-top:6px">المقدم '+dp+'% (يبدأ من '+fmt(mind)+' ج)</div>'+
+        '<div class="sub">خطة السداد حتى '+maxY+' سنوات تقسيط</div>'+
+        '<a class="btn wa" style="display:inline-block;margin-top:12px" href="https://wa.me/201035296292?text='+encodeURIComponent('عندي كاش '+fmt(C)+' ج وعايز أعرف تفاصيل '+k+' في المنتزه هايتس')+'">كلمنا واتساب</a></div>';
     });
-    if(!d0) return '';
-    var dp=d0.down, minDown=Math.round(mn*dp/100);
-    if(minDown>C) return '';
-    var h='<div class="rc" style="margin-bottom:14px"><div class="t"><span class="n">'+d0.name+'</span><span class="a">'+d0.area+'</span></div>';
-    h+='<div class="u" style="font-size:15px">الغرفة بتبدأ من '+fmt(mn)+' ج</div>';
-    h+='<div class="sub" style="margin-top:6px">مقدم '+dp+'% (يبدأ من '+fmt(minDown)+' ج)</div>';
-    h+='<div class="sub">تقسيط حتى '+maxY+' سنين</div>';
-    h+='<a class="btn wa" style="display:inline-block;margin-top:12px" href="https://wa.me/201035296292?text='+encodeURIComponent('عندي كاش '+fmt(C)+' ج وعايز أعرف تفاصيل المنتزه هايتس')+'">كلمنا واتساب</a></div>';
     return h;
   }
   function nearHtml(){

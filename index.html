@@ -228,30 +228,58 @@ if(!out.length){if(localStorage.getItem('qk_u')){localStorage.removeItem('qk_u')
 var s=JSON.stringify(out);if(s!==applied){localStorage.setItem('qk_u',s);rl();}
 }).catch(function(){});
 function rl(){var k=+sessionStorage.getItem('qk_r')||0;if(Date.now()-k<20000)return;sessionStorage.setItem('qk_r',Date.now());location.reload();}
-})();var DEVELOPERS=[{"name": "بالم هيلز إسكندرية", "area": "الإسكندرية", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "شقة · 90 م²", "price": 11317000}, {"label": "شقة · 161 م²", "price": 16183000}, {"label": "شقة · 119 م²", "price": 16234000}, {"label": "شقة · 179 م²", "price": 17940000}, {"label": "شقة · 169 م²", "price": 21154000}, {"label": "تاون هاوس · 194 م²", "price": 32539000}, {"label": "تاون هاوس · 197 م²", "price": 33301000}], "cd": 34.5}, {"name": "بادية", "area": "6 أكتوبر", "down": 10, "years": 12, "note": "مقدم 5% + 5% بعد 3 شهور · 12 سنة", "units": [{"label": "شقة 1 غرف · 63 م²", "price": 5601000}, {"label": "شقة 1 غرف · 59 م²", "price": 6384000}, {"label": "شقة 3 غرف · 130 م²", "price": 9033000}, {"label": "شقة 2 غرف · 106 م²", "price": 9659000}, {"label": "شقة 2 غرف · 132 م²", "price": 10461000}, {"label": "شقة 3 غرف · 152 م²", "price": 12299000}, {"label": "شقة 3 غرف · 162 م²", "price": 13899000}, {"label": "فيلا · 466 م²", "price": 57780000}], "cd": 34.5}, {"name": "⁦97 Hills⁩", "area": "6 أكتوبر", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "بنتهاوس · 193 م²", "price": 29189000}, {"label": "تاون هاوس · 224 م²", "price": 35548000}, {"label": "فيلا · 206 م²", "price": 42011000}], "cd": 34.5}, {"name": "المنتزه هايتس", "area": "الإسكندرية", "down": 10, "years": 8, "note": "مقدم 10% · 8 سنين", "units": [{"label": "شقة · استلام 2030", "price": 2400000}], "cd": 0}];
+})();var DEVELOPERS=[{"name": "بالم هيلز إسكندرية", "area": "الإسكندرية", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "شقة · 90 م²", "price": 11317000}, {"label": "شقة · 161 م²", "price": 16183000}, {"label": "شقة · 119 م²", "price": 16234000}, {"label": "شقة · 179 م²", "price": 17940000}, {"label": "شقة · 169 م²", "price": 21154000}, {"label": "تاون هاوس · 194 م²", "price": 32539000}, {"label": "تاون هاوس · 197 م²", "price": 33301000}], "cd": 34.5}, {"name": "بادية", "area": "6 أكتوبر", "down": 10, "years": 12, "note": "مقدم 5% + 5% بعد 3 شهور · 12 سنة", "units": [{"label": "شقة 1 غرف · 63 م²", "price": 5601000}, {"label": "شقة 1 غرف · 59 م²", "price": 6384000}, {"label": "شقة 3 غرف · 130 م²", "price": 9033000}, {"label": "شقة 2 غرف · 106 م²", "price": 9659000}, {"label": "شقة 2 غرف · 132 م²", "price": 10461000}, {"label": "شقة 3 غرف · 152 م²", "price": 12299000}, {"label": "شقة 3 غرف · 162 م²", "price": 13899000}, {"label": "فيلا · 466 م²", "price": 57780000}], "cd": 34.5}, {"name": "⁦97 Hills⁩", "area": "6 أكتوبر", "down": 10, "years": 10, "note": "مقدم 10% · 10 سنين", "units": [{"label": "بنتهاوس · 193 م²", "price": 29189000}, {"label": "تاون هاوس · 224 م²", "price": 35548000}, {"label": "فيلا · 206 م²", "price": 42011000}], "cd": 34.5}, {"name": "المنتزه هايتس", "area": "الإسكندرية", "down": 10, "years": 8, "noCash": true, "note": "مقدم 10% · 4 أو 6 أو 8 سنين", "units": [{"label": "غرفة", "type": "غرفة", "years": 4, "price": 2300000}, {"label": "غرفة", "type": "غرفة", "years": 6, "price": 2600000}, {"label": "غرفة", "type": "غرفة", "years": 8, "price": 3100000}, {"label": "غرفتين", "type": "غرفتين", "years": 4, "price": 2600000}, {"label": "غرفتين", "type": "غرفتين", "years": 6, "price": 3000000}, {"label": "غرفتين", "type": "غرفتين", "years": 8, "price": 3500000}, {"label": "تلات غرف", "type": "تلات غرف", "years": 4, "price": 3200000}, {"label": "تلات غرف", "type": "تلات غرف", "years": 6, "price": 3600000}, {"label": "تلات غرف", "type": "تلات غرف", "years": 8, "price": 4400000}], "cd": 0}];
 var COLORS=['linear-gradient(135deg,#1f3b63,#3b6aa5)','linear-gradient(135deg,#a24a15,#e8772e)','linear-gradient(135deg,#2c5a4a,#4f9a7e)'];
 document.getElementById('unitRow').innerHTML=UNITS.map(function(u,i){var fast=u.loc.indexOf('فوري')>-1;
  return '<a href="unit.html?i='+i+'" class="ucard"><div class="ph">'+(fast?'<span class="badge">استلام فوري</span>':'')+'صورة الوحدة</div><div class="bd"><div class="nm">'+u.name+'</div><div class="sub">'+u.loc+'</div><div class="price">'+fmt(u.price)+' <small>جنيه</small></div><div class="sub">'+(u.n?'المقدم '+fmt(u.cash)+' · القسط '+fmt(u.inst):'كاش بالكامل · بدون أقساط')+'</div></div></a>';}).join('');
 document.getElementById('devRow').innerHTML=DEVELOPERS.map(function(d,i){var mn=Math.min.apply(null,d.units.map(function(u){return u.price;}));
- return '<a class="dcard" href="developer.html?d='+i+'" style="background:'+COLORS[i%3]+'"><div><div class="t">'+['بالم هيلز إسكندرية','بالم هيلز بادية','97 Hills','المنتزه هايتس'][i]+'</div><div class="s">'+d.area+' · تبدأ من '+fmt(mn)+' ج</div></div></a>';}).join('');
+ return '<a class="dcard" href="developer.html?d='+i+'" style="background:'+COLORS[i%3]+'"><div><div class="t">'+['بالم هيلز إسكندرية','بالم هيلز بادية','97 Hills','المنتزه هايتس'][i]+'</div><div class="s">'+d.area+' · '+(d.noCash?'تقسيط من ':'تبدأ من ')+fmt(mn)+' ج</div></div></a>';}).join('');
 function devPick(){
   var C=num('devCash'); if(!C||C<=0){alert('اكتب الكاش اللي معاك.');return;}
   var wrap=document.getElementById('resWrap'),out=document.getElementById('devOut');wrap.style.display='block';
   out.innerHTML='<div class="pv-note">بحسبلك...</div>';wrap.scrollIntoView({behavior:'smooth'});
-  var found=[],all=[];
+  var found=[],all=[],plans=[];
   DEVELOPERS.forEach(function(d){ d.units.forEach(function(u){
+    var yrs=u.years||d.years, dp=(u.down==null?d.down:u.down);
+    var r=qkCalc({cash:C,price:u.price,down:dp,n:yrs*4,m:3});
+    if(d.noCash){ plans.push({d:d,u:u,r:r,yrs:yrs,dp:dp}); return; }
     var cp=u.price*(1-d.cd/100);
-    var r=qkCalc({cash:C,price:u.price,down:d.down,n:d.years*4,m:3});
     var it={d:d,u:u,r:r,cp:cp}; all.push(it);
     if(cp<=C&&r&&!r.error&&r.covers)found.push(it);
   });});
-  setTimeout(function(){ if(found.length)showFound(); else showNear(); },20);
-  function showFound(){
+  setTimeout(function(){
+    if(found.length){ out.innerHTML=foundHtml(); } else { out.innerHTML=planCards()+nearHtml(); }
+  },20);
+  function foundHtml(){
     found.sort(function(a,b){return b.u.price-a.u.price;});
-    out.innerHTML=found.map(function(x){var cp=x.cp;
+    return found.map(function(x){var cp=x.cp;
       return '<div class="rc"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div><div class="u">'+x.u.label+' · '+fmt(x.u.price)+' ج</div><div class="cmp"><div class="col"><div class="hd">كاش عند المطوّر</div><div class="k">الخصم</div><div class="v">'+x.d.cd+'%</div><div class="k">تدفع</div><div class="v">'+fmt(cp)+'</div><div class="k">يفضلك</div><div class="v">'+fmt(C-cp)+'</div></div><div class="col me"><div class="hd">فكرتنا: مقدم + استثمار</div><div class="k">المقدم</div><div class="v">'+fmt(x.r.down)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(x.r.inst)+'</div><div class="k">يفضلك في الآخر</div><div class="v">'+fmt(x.r.leftover)+'</div></div></div></div>'; }).join('');
   }
-  function showNear(){
+  function planCards(){
+    var byType={},order=[];
+    plans.forEach(function(x){
+      var ok=x.r&&!x.r.error, dn=ok?x.r.down:Math.round(x.u.price*x.dp/100);
+      if(dn>C) return;
+      var k=x.u.type||x.u.label;
+      if(!byType[k]){byType[k]=[];order.push(k);}
+      byType[k].push(x);
+    });
+    if(!order.length) return '';
+    var h='<div class="pv-note" style="margin:14px 0 10px;font-weight:700">خطط تقسيط متاحة (مقدم 10%) — من غير سعر كاش:</div>';
+    order.forEach(function(k){
+      var rows=byType[k].slice().sort(function(a,b){return a.yrs-b.yrs;}),d0=rows[0].d;
+      h+='<div class="rc" style="margin-bottom:12px"><div class="t"><span class="n">'+d0.name+'</span><span class="a">'+d0.area+'</span></div><div class="u">'+k+'</div>'+
+        '<table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:6px"><tr style="color:#7a705a"><td>المدة</td><td>السعر</td><td>المقدم</td><td>القسط ربع السنوي</td></tr>'+
+        rows.map(function(x){
+          var ok=x.r&&!x.r.error, dn=ok?x.r.down:Math.round(x.u.price*x.dp/100);
+          return '<tr style="border-top:1px solid #e4dac2"><td>'+x.yrs+' سنين</td><td>'+fmt(x.u.price)+'</td><td>'+fmt(dn)+'</td><td>'+(ok?fmt(x.r.inst):'—')+'</td></tr>';
+        }).join('')+'</table></div>';
+    });
+    h+='<div class="sub" style="margin:0 0 12px">فيه كمان وحدات ٤ غرف — السعر بالتواصل.</div>';
+    h+='<a class="btn wa" style="display:inline-block;margin:0 0 14px" href="https://wa.me/201035296292?text='+encodeURIComponent('عندي كاش '+fmt(C)+' ج وعايز أعرف تفاصيل المنتزه هايتس')+'">كلمنا واتساب</a>';
+    return h;
+  }
+  function nearHtml(){
     var above=all.filter(function(x){return x.cp>C;}).sort(function(a,b){return a.cp-b.cp;});
     var inside=all.filter(function(x){return x.cp<=C;}).sort(function(a,b){return b.cp-a.cp;});
     var pick=above.concat(inside).slice(0,3);
@@ -267,7 +295,7 @@ function devPick(){
         '<div class="col me"><div class="hd">لو دخلت بمقدم</div><div class="k">المقدم</div><div class="v">'+fmt(downAmt)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+inst+'</div><div class="k">'+cover+'</div><div class="v">'+((x.r&&x.r.covers)?fmt(x.r.leftover):'—')+'</div></div></div></div>';
     }).join('');
     h+='<a class="btn wa" style="display:inline-block;margin-top:12px" href="https://wa.me/201035296292?text='+encodeURIComponent('عندي كاش '+fmt(C)+' ج وعايز أعرف أقرب وحدة ليا')+'">كلمنا واتساب</a>';
-    out.innerHTML=h;
+    return h;
   }
 }
 function tab(k){document.getElementById('tb1').className=k==1?'on':'';document.getElementById('tb2').className=k==2?'on':'';

@@ -187,7 +187,7 @@ if(q&&DEVELOPERS[+q[1]]){var i=+q[1],d=DEVELOPERS[i];document.title='قبل ال
  h+='</div>';
 }else{
  h+='<div class="sec" style="padding-top:18px"><h1 style="font-size:22px;line-height:1.5">مطور Developer</h1><div style="font-size:13.5px;color:var(--mut);margin:4px 0 14px">اختار المطوّر وشوف مشاريعه ووحداته.</div>';
- h+=DEVELOPERS.map(function(d,i){return '<a class="dl" href="developer.html?d='+i+'" style="background:'+bg(i)+'"><span class="go">شوف الوحدات</span><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+dsum(d);}).join('');
+ h+=DEVELOPERS.map(function(d,i){return '<a class="dl" href="developer.html?d='+i+'" style="background:'+bg(i)+'"><span class="go">شوف الوحدات</span><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+dsum(d)+'</div></div></a>';}).join('');
  h+='</div>';}
 pg.innerHTML=h;
 </script><script src="analytics.js?v=20261205b" defer></script></body></html>

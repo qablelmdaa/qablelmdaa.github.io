@@ -92,14 +92,9 @@ footer .sig{font-family:'Aref Ruqaa',serif;font-size:20px;color:var(--navy);marg
 .drawer .dh{padding:12px 0 4px;font-size:12px;font-weight:800;color:var(--orange);border-bottom:1px solid var(--line)}</style><style>.hs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;height:190px;position:relative;direction:ltr}.hs div{flex:0 0 100%;scroll-snap-align:start;background-size:cover;background-position:center}.hs::-webkit-scrollbar{display:none}</style><style>
 .dhero{height:190px;border-radius:0;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff}
 .dhero .t{font-family:'Lalezar';font-weight:400;font-size:28px;line-height:1.3}.dhero .s{font-size:13px;opacity:.95}
-.dl{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;margin-bottom:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,25,45,.08);color:var(--navy);text-decoration:none}
-.dl .ph{position:relative;height:190px;background-size:cover;background-position:center;background-repeat:no-repeat}
-.dl .ft{padding:13px 15px 15px;background:var(--card)}
-.dl .t{font-weight:800;font-size:20px;line-height:1.4;color:var(--navy)}
-.dl .s{font-size:14px;color:#5b6b82;margin-top:6px;font-weight:600;line-height:1.55}
-.dl .go{position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;border-radius:10px;padding:7px 13px;font-size:13px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.28)}
-.dl.noph{border-right:5px solid var(--orange)}
-.dl.noph .go{position:static;display:inline-block;margin-top:11px}
+.dl{display:block;position:relative;height:150px;border-radius:16px;overflow:hidden;color:#fff;margin-bottom:12px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px}
+.dl .t{font-weight:800;font-size:18px;line-height:1.4}.dl .s{font-size:12.5px;opacity:.92}
+.dl .go{position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:800}
 .pu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .pu .nm{font-weight:800;font-size:15.5px}.pu .r2{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}.pu .r2:last-of-type{border:0}
 .pu .r2 b{font-weight:800}.pu a.wa{display:block;text-align:center;margin-top:8px;border:1.5px solid #25a35a;color:#1c8c4c;border-radius:12px;padding:10px;font-weight:800;font-size:14px}
@@ -121,7 +116,6 @@ var NM=["بالم هيلز إسكندرية","بالم هيلز بادية","97 
 var GR='linear-gradient(0deg,rgba(15,25,45,.88),rgba(15,25,45,.10) 62%),';
 function nh(i){var n=(DEVELOPERS[i]&&DEVELOPERS[i].name)||NM[i]||'';return n.indexOf('97 Hills')>-1?'<bdi dir="ltr">97 Hills</bdi>':n;}
 function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
-function cardimg(i){return (DEVELOPERS[i]&&DEVELOPERS[i].card)||PH[i]||'';}
 function bg(i){var u=(DEVELOPERS[i]&&DEVELOPERS[i].card)||PH[i];return (u?GR+'url('+u+') center/cover,':'')+'linear-gradient(135deg,#1f3b63,#3b6aa5)';}
 function minp(d){return Math.min.apply(null,d.units.map(function(u){return u.price;}));}
 function dsum(d){if(d.summary)return d.summary;if(d.perMeter)return 'سعر المتر من '+fmt(d.perMeter)+' ج · فيلات من '+fmt((d.villa||41000000)/1000000)+' مليون';var t={};d.units.forEach(function(u){t[u.type||u.label]=1;});return (d.noCash?'تقسيط من ':'تبدأ من ')+fmt(minp(d))+' ج · '+(d.noCash?Object.keys(t).length+' أنواع':d.units.length+' وحدة');}
@@ -205,8 +199,7 @@ if(q&&DEVELOPERS[+q[1]]){var i=+q[1],d=DEVELOPERS[i];document.title='قبل ال
  h+='</div>';
 }else{
  h+='<div class="sec" style="padding-top:18px"><h1 style="font-size:22px;line-height:1.5">مطور Developer</h1><div style="font-size:13.5px;color:var(--mut);margin:4px 0 14px">كل كارت مشروع — دوس عليه تشوف وحداته وأسعاره وخطة السداد.</div>';
- h+=DEVELOPERS.map(function(d,i){var im=cardimg(i),chip='<span class="go">شوف الوحدات</span>';
-  return '<a class="dl'+(im?'':' noph')+'" href="developer.html?d='+i+'">'+(im?'<div class="ph" style="background-image:url('+im+')">'+chip+'</div>':'')+'<div class="ft"><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+dsum(d)+'</div>'+(im?'':chip)+'</div></a>';}).join('');
+ h+=DEVELOPERS.map(function(d,i){return '<a class="dl" href="developer.html?d='+i+'" style="background:'+bg(i)+'"><span class="go">شوف الوحدات</span><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+dsum(d)+'</div></div></a>';}).join('');
  h+='</div>';}
 pg.innerHTML=h;
 </script><script src="analytics.js?v=20261205b" defer></script></body></html>

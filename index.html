@@ -256,27 +256,20 @@ function devPick(){
       return '<div class="rc"><div class="t"><span class="n">'+x.d.name+'</span><span class="a">'+x.d.note+'</span></div><div class="u">'+x.u.label+' · '+fmt(x.u.price)+' ج</div><div class="cmp"><div class="col"><div class="hd">كاش عند المطوّر</div><div class="k">الخصم</div><div class="v">'+x.d.cd+'%</div><div class="k">تدفع</div><div class="v">'+fmt(cp)+'</div><div class="k">يفضلك</div><div class="v">'+fmt(C-cp)+'</div></div><div class="col me"><div class="hd">فكرتنا: مقدم + استثمار</div><div class="k">المقدم</div><div class="v">'+fmt(x.r.down)+'</div><div class="k">القسط ربع السنوي</div><div class="v">'+fmt(x.r.inst)+'</div><div class="k">يفضلك في الآخر</div><div class="v">'+fmt(x.r.leftover)+'</div></div></div></div>'; }).join('');
   }
   function planCards(){
-    var byType={},order=[];
+    var d0=null,mn=Infinity,maxY=0;
     plans.forEach(function(x){
-      var ok=x.r&&!x.r.error, dn=ok?x.r.down:Math.round(x.u.price*x.dp/100);
-      if(dn>C) return;
-      var k=x.u.type||x.u.label;
-      if(!byType[k]){byType[k]=[];order.push(k);}
-      byType[k].push(x);
+      if(!d0) d0=x.d;
+      if(x.u.price<mn) mn=x.u.price;
+      if(x.yrs>maxY) maxY=x.yrs;
     });
-    if(!order.length) return '';
-    var h='<div class="pv-note" style="margin:14px 0 10px;font-weight:700">خطط تقسيط متاحة (مقدم 10%) — من غير سعر كاش:</div>';
-    order.forEach(function(k){
-      var rows=byType[k].slice().sort(function(a,b){return a.yrs-b.yrs;}),d0=rows[0].d;
-      h+='<div class="rc" style="margin-bottom:12px"><div class="t"><span class="n">'+d0.name+'</span><span class="a">'+d0.area+'</span></div><div class="u">'+k+'</div>'+
-        '<table style="width:100%;font-size:12.5px;border-collapse:collapse;margin-top:6px"><tr style="color:#7a705a"><td>المدة</td><td>السعر</td><td>المقدم</td><td>القسط ربع السنوي</td></tr>'+
-        rows.map(function(x){
-          var ok=x.r&&!x.r.error, dn=ok?x.r.down:Math.round(x.u.price*x.dp/100);
-          return '<tr style="border-top:1px solid #e4dac2"><td>'+x.yrs+' سنين</td><td>'+fmt(x.u.price)+'</td><td>'+fmt(dn)+'</td><td>'+(ok?fmt(x.r.inst):'—')+'</td></tr>';
-        }).join('')+'</table></div>';
-    });
-    h+='<div class="sub" style="margin:0 0 12px">فيه كمان وحدات ٤ غرف — السعر بالتواصل.</div>';
-    h+='<a class="btn wa" style="display:inline-block;margin:0 0 14px" href="https://wa.me/201035296292?text='+encodeURIComponent('عندي كاش '+fmt(C)+' ج وعايز أعرف تفاصيل المنتزه هايتس')+'">كلمنا واتساب</a>';
+    if(!d0) return '';
+    var dp=d0.down, minDown=Math.round(mn*dp/100);
+    if(minDown>C) return '';
+    var h='<div class="rc" style="margin-bottom:14px"><div class="t"><span class="n">'+d0.name+'</span><span class="a">'+d0.area+'</span></div>';
+    h+='<div class="u" style="font-size:15px">الغرفة بتبدأ من '+fmt(mn)+' ج</div>';
+    h+='<div class="sub" style="margin-top:6px">مقدم '+dp+'% (يبدأ من '+fmt(minDown)+' ج)</div>';
+    h+='<div class="sub">تقسيط حتى '+maxY+' سنين</div>';
+    h+='<a class="btn wa" style="display:inline-block;margin-top:12px" href="https://wa.me/201035296292?text='+encodeURIComponent('عندي كاش '+fmt(C)+' ج وعايز أعرف تفاصيل المنتزه هايتس')+'">كلمنا واتساب</a></div>';
     return h;
   }
   function nearHtml(){

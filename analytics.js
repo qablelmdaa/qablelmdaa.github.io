@@ -3,9 +3,21 @@
 try{
 var EP='https://script.google.com/macros/s/AKfycbwHwmLuTc-gAAjhSCxmLfN_naURJxnZD0YycWnDLSqjKSP6cLZYzySdrupqpJtM8fo83A/exec';
 var q=location.search;
-if(q.indexOf('noanalytics=1')>-1){try{localStorage.setItem('qe_off','1');}catch(e){}}
-if(q.indexOf('noanalytics=0')>-1){try{localStorage.removeItem('qe_off');}catch(e){}}
-try{if(localStorage.getItem('qe_off'))return;}catch(e){}
+/* إيقاف التسجيل: علامة محفوظة في الكوكيز + localStorage، وبتتقري على كل الصفحات */
+function ck(n){try{var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?m[1]:'';}catch(e){return '';}}
+function setck(n,v,age){try{document.cookie=n+'='+v+';path=/;max-age='+age+';SameSite=Lax';}catch(e){}}
+function offToast(){try{var d=document.createElement('div');d.textContent='تم إيقاف تسجيل الزيارات على الجهاز ده';
+ d.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:99999;background:#1f3b63;color:#fff;font:700 14px Changa,sans-serif;text-align:center;padding:12px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:0;transition:opacity .25s';
+ document.body.appendChild(d);setTimeout(function(){d.style.opacity='1';},30);
+ setTimeout(function(){d.style.opacity='0';setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},400);},4000);}catch(e){}}
+function offOn(){var f=ck('qe_off');try{if(localStorage.getItem('qe_off'))f='1';}catch(e){}return !!f;}
+var OFF=offOn();
+if(q.indexOf('noanalytics=1')>-1){try{localStorage.setItem('qe_off','1');}catch(e){}setck('qe_off','1',63072000);OFF=1;
+ if(document.body)offToast();else document.addEventListener('DOMContentLoaded',offToast);}
+if(q.indexOf('noanalytics=0')>-1){try{localStorage.removeItem('qe_off');}catch(e){}setck('qe_off','',0);OFF=0;}
+if(OFF)return;
+/* أجهزة مهاب نفسه: بتتجاهل دايماً حتى لو العلامة اتشالت */
+var OWN=['vo2ye2wb0r7og','v51et5d8vkp5h','ve1t2wy48nkdr','vf6ctl1gb3wig'];
 /* فلتر بوتات ومعاينات اللينك: مش زوار */
 var UA=navigator.userAgent||'';
 var BOT=/bot|crawl|spider|preview|headless|phantom|slurp|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|pinterest|linkedinbot|twitterbot|googlebot|bingbot|yandex|baidu|duckduck|ahrefs|semrush|mj12|petalbot|python-requests|curl|wget|axios|go-http|java\/|okhttp|libwww|uptime|pingdom|gtmetrix|lighthouse|chrome-lighthouse/i;
@@ -17,6 +29,7 @@ if(!STORE_OK)return;
 var SESSION_MS=30*60*1000; /* جلسة جديدة بعد 30 دقيقة سكون */
 var isnew=0,vid=localStorage.getItem('qe_vid');
 if(!vid){vid='v'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem('qe_vid',vid);isnew=1;}
+if(OWN.indexOf(vid)>-1)return;
 var now=Date.now(),sid=null,last=0;
 try{last=+sessionStorage.getItem('qe_sid_t')||0;sid=sessionStorage.getItem('qe_sid');}catch(e){}
 if(!sid||!last||(now-last)>SESSION_MS){sid='s'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);try{sessionStorage.setItem('qe_sid',sid);}catch(e){}}

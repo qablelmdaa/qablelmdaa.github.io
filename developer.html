@@ -116,7 +116,12 @@ function bg(i){return GR+'url('+PH[i]+') center/cover,linear-gradient(135deg,#1f
 function minp(d){return Math.min.apply(null,d.units.map(function(u){return u.price;}));}
 var q=/[?&]d=(\d+)/.exec(location.search),pg=document.getElementById('pg'),h='';
 if(q&&DEVELOPERS[+q[1]]){var i=+q[1],d=DEVELOPERS[i];document.title='قبل الإمضا | '+NM[i];
- h+='<div class="dhero" style="background:'+bg(i)+'"><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+d.note+'</div></div></div>';
+ if(d.noCash){
+  h+='<img src="'+PH[i]+'" alt="'+nh(i)+'" style="width:100%;display:block">';
+  h+='<div style="background:var(--navy);color:#fff;padding:14px 16px"><div style="font-family:\'Lalezar\';font-size:26px;line-height:1.35">'+nh(i)+'</div><div style="font-size:12.5px;opacity:.9;margin-top:2px">'+d.area+' · '+d.note+'</div></div>';
+ }else{
+  h+='<div class="dhero" style="background:'+bg(i)+'"><div><div class="t">'+nh(i)+'</div><div class="s">'+d.area+' · '+d.note+'</div></div></div>';
+ }
  h+='<div class="sec"><a class="bk" href="developer.html">← كل المطوّرين</a><h2 style="display:block">المشروع: '+nh(i)+'</h2>';
  if(d.noCash){
   var byT={},ord=[];

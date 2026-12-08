@@ -27,7 +27,7 @@ var css='.hero{padding:34px 16px 96px!important;background:linear-gradient(160de
 +'.qkrow{flex-wrap:nowrap}.qkrow button{flex:0 0 190px}.qkgrid{grid-template-columns:repeat(5,1fr)}.qkgrid>div:first-child,.qkgrid>div:nth-child(2){grid-column:auto}.hero~.sec:first-of-type{padding-top:120px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var hero=document.querySelector('.hero'),h1=hero.querySelector('h1'),tabs=hero.querySelector('.tabs2'),p1=document.getElementById('p1'),p2=document.getElementById('p2');
-var card=document.createElement('div');card.className='qkcard';
+var card=document.createElement('div');card.className='qkcard';card.id='calc';
 var sub=document.createElement('div');sub.className='hero-sub';sub.textContent=EN?'Enter your cash and see which units it covers, or calculate a specific unit.':'اكتب الكاش اللي معاك وشوف الوحدات اللي يغطيها، أو احسب وحدة بعينها.';
 h1.after(sub);sub.after(card);card.appendChild(tabs);card.appendChild(p1);card.appendChild(p2);
 /* tab 2: lay fields out in a clean row */
@@ -56,7 +56,7 @@ var css2='.strip{display:flex;align-items:center;justify-content:space-between;g
 var st2=document.createElement('style');st2.textContent=css2;document.head.appendChild(st2);
 var T=EN?{b:'Real estate financing',s:'Move in now, pay later. Leave your details and we will get back to you.',btn:'Ask about financing',h:'Financing request',p:'Leave your details and we will call you.',n:'Name',ph:'Mobile 01xxxxxxxxx',u:'Unit or budget (e.g. Alex West 3 bedrooms)',go:'Send',e1:'Enter your name and a valid mobile number.',ok:'Received. We will get back to you soon.'}:{b:'تمويل عقاري',s:'ادخل وحدتك دلوقتي وادفع بعدين. سيب بياناتك ونرجعلك.',btn:'اسأل عن التمويل',h:'طلب تمويل',p:'سيب بياناتك ونتصل بيك.',n:'الاسم',ph:'الموبايل 01xxxxxxxxx',u:'الوحدة أو الميزانية (مثال: أليكس ويست 3 غرف)',go:'ابعت',e1:'اكتب اسمك وموبايل صحيح.',ok:'وصلنا، هنرجعلك قريب.'};
 var usec=document.getElementById('unitRow')&&document.getElementById('unitRow').parentNode;
-if(usec){var st3=document.createElement('div');st3.className='strip';st3.innerHTML='<div><b>'+T.b+'</b><span>'+T.s+'</span></div><button type="button" id="qfOpen">'+T.btn+'</button>';usec.before(st3);
+if(usec){var st3=document.createElement('div');st3.className='strip';st3.id='finance';st3.innerHTML='<div><b>'+T.b+'</b><span>'+T.s+'</span></div><button type="button" id="qfOpen">'+T.btn+'</button>';usec.before(st3);
 var ov=document.createElement('div');ov.className='qfov';ov.id='qfOv';ov.innerHTML='<div class="qfm"><button class="x" type="button" id="qfX">\u00d7</button><div id="qfF"><h3>'+T.h+'</h3><p>'+T.p+'</p><input id="qfName" placeholder="'+T.n+'" autocomplete="name"><input id="qfPh" type="tel" inputmode="tel" placeholder="'+T.ph+'"><input id="qfU" placeholder="'+T.u+'"><button class="go" type="button" id="qfGo">'+T.go+'</button><div class="msg" id="qfMsg"></div></div><div class="ok" id="qfOk">'+T.ok+'</div></div>';document.body.appendChild(ov);
 document.getElementById('qfOpen').onclick=function(){ov.className='qfov on';};
 document.getElementById('qfX').onclick=function(){ov.className='qfov';};
@@ -67,8 +67,10 @@ document.getElementById('qfGo').onclick=function(){var n=document.getElementById
  document.getElementById('qfF').style.display='none';document.getElementById('qfOk').style.display='block';};}
 })();
 
-(function(){function go(){var h=location.hash;if(h==='#calc'&&window.tab){window.tab(2);var c=document.querySelector('.qkcard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});}
- else if(h==='#finance'){var s=document.querySelector('.strip');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});var o=document.getElementById('qfOpen');if(o)setTimeout(function(){o.click();},400);}}
+(function(){function go(){var h=location.hash;
+ if(h==='#calc'){try{if(typeof window.tab==='function'){window.tab(2);}else{var b=document.getElementById('tb2');if(b)b.click();}}catch(e){}
+  var c=document.getElementById('calc');if(c)setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'center'});},60);}
+ else if(h==='#finance'){var s=document.getElementById('finance');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});var o=document.getElementById('qfOpen');if(o)setTimeout(function(){o.click();},400);}}
  window.addEventListener('hashchange',go);setTimeout(go,300);})();
 
 /* WhatsApp button inside the "cash covers nothing" message */

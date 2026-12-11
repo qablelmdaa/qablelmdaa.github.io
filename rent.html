@@ -113,8 +113,8 @@
   #mascot{position:fixed;bottom:8px;left:8px;width:74px;z-index:5;transform-origin:bottom center;animation:sway 2.6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(31,59,99,.15))}
   @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
   .blurred{filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}
-  #gate{display:none}
-  #gate .lockhead{font-weight:800;font-size:1.05rem;line-height:1.7;margin-bottom:10px;text-align:center}
+  #leadGate{display:none}
+  #leadGate .lockhead{font-weight:800;font-size:1.05rem;line-height:1.7;margin-bottom:10px;text-align:center}
 
   .nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:2px 0 6px;position:sticky;top:0;z-index:5;background:var(--cream);padding:8px 0;border-bottom:2px dashed rgba(31,59,99,.25)}
   .nav a{text-decoration:none;color:var(--navy);font-weight:800;font-size:14px;padding:8px 13px;border:2px solid var(--navy);border-radius:999px;background:var(--cream2);transition:transform .15s}
@@ -190,7 +190,9 @@
     <div class="ptitle">الإيجار <span class="hl">يسدد القسط؟</span></div>
     <div class="psub">الإيجار هيغطي القسط من أنهي سنة؟ وقيمة الوحدة هتبقى كام؟</div>
   </header>
-  <div class="card" id="gate">
+  <div class="card" id="leadGate">
+    <div class="lockhead">باقي الأرقام مقفولة 🔒</div>
+    <div class="tiny" style="margin:0 0 8px">مش تسجيل دخول ومش حساب. اسمك وموبايلك بس عشان نفتحلك باقي الأرقام.</div>
     <label style="margin-top:0">اسمك</label>
     <input type="text" id="leadName" name="name" autocomplete="name" autocapitalize="words" placeholder="اكتب اسمك">
     <label>رقم الموبايل</label>
@@ -199,7 +201,7 @@
     <div class="intent" data-v="🔥 بيشتري دلوقتي ومحتاج مساعدة"><span class="dot"></span>بشتري دلوقتي ومحتاج مساعدة<span class="fire">🔥</span></div>
     <div class="intent" data-v="بيفكر يشتري خلال ٦ شهور"><span class="dot"></span>بفكر أشتري في خلال ٦ شهور</div>
     <div class="intent" data-v="مش بيفكر يشتري أصلا"><span class="dot"></span>باخد فكرة بس ومش بفكر أشتري</div>
-    <button class="btn" onclick="unlock()">وريني باقي النتايج</button>
+    <button class="btn" onclick="unlock()">افتح باقي الأرقام</button>
     <div class="tiny">بضغطك هنا بتسجّل اسمك ورقمك واختيارك، وممكن نتواصل معاك واتساب على رقمك.</div>
   </div>
 
@@ -275,24 +277,29 @@ function calc(){
     L.forEach(function(r){ if(r.y<=yk) eq+=r.ins; if(r.y===yk) insk=r.ins; });
     roe3+='<div><small>'+yl[k]+' ('+yk+')</small><b dir="ltr">'+(eq>0?(crent/eq*100).toFixed(1)+'%':'-')+'</b></div>';
   }
-  var h='<div class="four">'
+  var teaser='<div class="four">'
+   +'<div class="box"><span>'+(cash?'المبلغ الكاش':'القسط في السنة')+'</span><b>'+(cash?fmt(P):fmt(inst))+' ج</b><em>'+(cash?'دفعة واحدة سنة '+S:'على '+N+' سنة')+'</em></div>'
+   +'<div class="box"><span>إجمالي اللي هتدفعه من جيبك</span><b>'+fmt(total)+' ج</b><em>'+(cash?'كاش مرة واحدة سنة '+S:py>0?'على '+yrsTxt+' ('+pf+(pl!==pf?' إلى '+pl:'')+')':'مش هتدفع من جيبك')+'</em></div>'
+   +'</div>';
+  var rest='<div class="four" id="restGrid">'
    +'<div class="box"><span>السنة اللي هتبدأ تأجر فيها</span><b>'+H+'</b></div>'
-   +'<div class="box"><span>اللي هتدفعه من جيبك</span><b>'+fmt(total)+' ج</b><em>'+(cash?'كاش مرة واحدة سنة '+S:py>0?'على '+yrsTxt+' ('+pf+(pl!==pf?' إلى '+pl:'')+')':'مش هتدفع من جيبك')+'</em></div>'
    +'<div class="box"><span>'+(cash?'مفيش أقساط: دفعت كاش مرة واحدة سنة':'السنة اللي مش هتدفع بعدها من جيبك (الإيجار بيغطي القسط)')+'</span><b>'+(first===null?'مفيش في المدة':first)+'</b></div>'
    +'<div class="box"><span>سنة التعادل (الإيجار'+(SH>0?' + جزء من زيادة سعر الوحدة':' المتجمّع')+' = اللي دفعته)</span><b>'+(be===null?'مفيش تعادل':be)+'</b></div>'
    +'<div class="box wide y3"><span>العائد السنوي ROI (إجمالي الإيجارات لحد السنة دي ÷ سعر الوحدة كامل)</span><div class="y3row">'+roi3+'</div></div>'
-   +('<div class="box wide y3"><span>العائد على اللي دفعته ROE (إجمالي الإيجارات لحد السنة دي ÷ إجمالي اللي دفعته لحد السنة دي: المقدم + الأقساط)</span><div class="y3row">'+roe3+'</div></div>')
+   +'<div class="box wide y3"><span>العائد على اللي دفعته ROE (إجمالي الإيجارات لحد السنة دي ÷ إجمالي اللي دفعته لحد السنة دي: المقدم + الأقساط)</span><div class="y3row">'+roe3+'</div></div>'
    +'<div class="box wide five"><span>بعد 5 سنين هتكون كسبت إيجارات</span><b>'+fmt(r5)+' ج</b><em>= '+fmt(rp5)+'% من اللي دفعته، والوحدة هتبقى سعرها '+fmt(v5)+' ج</em><small>ده سيناريو متحفّظ جداً (الحالة الصعبة قوي)</small></div></div>';
+  var g0=document.getElementById('leadGate'); g0.style.display='none'; g0.style.order=''; g0.style.gridColumn=''; document.body.appendChild(g0);
+  var h=teaser+'<div id="gateSlot"></div>'+rest;
   if(after>0) h+='<div class="sample-note">تنبيه: هتفضل تدفع من جيبك '+fmt(after)+' ج بعد الاستلام.</div>';
-  var g0=document.getElementById('gate'); g0.style.display='none'; g0.style.order=''; g0.style.gridColumn=''; document.body.appendChild(g0);
   document.getElementById('res').innerHTML=h;
   window.__sum={cash:cash,P:P,D:D,N:N,S:S,H:H,R:R,G:G*100,A:A*100,total:total,py:py,pf:pf,pl:pl,first:first,be:be,v5:v5};
   document.getElementById('out').style.display='block';
+  LOCKED_=[];
   if(!UNLOCKED){
-    var fr=document.querySelector('#res .four'), bx=Array.prototype.slice.call(fr.children), keep=bx[1], g=document.getElementById('gate');
-    keep.style.order='-2'; g.style.order='-1'; g.style.gridColumn='1/-1';
-    var rest=bx.filter(function(e){return e!==keep;}); rest.push(document.getElementById('waBtn'),document.getElementById('waBtn2'));
-    lockBlur_(rest, fr, null);
+    var slot=document.getElementById('gateSlot'), g=document.getElementById('leadGate');
+    slot.appendChild(g); g.style.display='block';
+    var rg=document.getElementById('restGrid');
+    [rg,document.getElementById('waBtn'),document.getElementById('waBtn2')].forEach(function(e){ if(e){ e.classList.add('blurred'); LOCKED_.push(e); } });
   }
 }
 
@@ -347,14 +354,14 @@ function postLead(name, phone, intent, kind){
 var UNLOCKED=false, LOCKED_=[], PENDING_=[];
 function lockBlur_(els, parent, ref){
   if(UNLOCKED) return;
-  var g=document.getElementById('gate');
+  var g=document.getElementById('leadGate');
   els.forEach(function(e){ if(e){ e.classList.add('blurred'); LOCKED_.push(e); } });
   parent.insertBefore(g, ref||null); g.style.display='block';
 }
 function finishUnlock_(){
   UNLOCKED=true;
   LOCKED_.forEach(function(e){ e.classList.remove('blurred'); }); LOCKED_=[];
-  var g=document.getElementById('gate'); g.style.display='none'; g.style.order='';
+  var g=document.getElementById('leadGate'); g.style.display='none'; g.style.order='';
   var p=PENDING_; PENDING_=[]; setTimeout(function(){ p.forEach(function(f){ try{f();}catch(e){} }); }, 2500);
 }
 function unlock(){

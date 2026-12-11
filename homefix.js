@@ -95,3 +95,9 @@ var w=document.createElement('div');w.className='sec';w.id='qkmapcard';
 w.innerHTML='<a class="promo" href="map.html" style="background:linear-gradient(135deg,#1f3b63,#2c5083);flex:none;width:100%"><b>'+(EN?'Maps':'الخريطة')+'</b><span>'+(EN?'All projects on a satellite map':'كل المشاريع على خريطة بالقمر الصناعي')+'</span></a>';
 sec.parentNode.insertBefore(w,sec.nextSibling);
 }catch(e){}})();
+
+/*qkHash*/(function(){try{
+var id=(location.hash||'').slice(1); if(!id||id==='top')return;
+function go(){var t=document.getElementById(id); if(t){try{t.scrollIntoView({block:'start'});}catch(e){}}}
+setTimeout(go,350); setTimeout(go,1100);
+}catch(e){}})();

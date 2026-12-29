@@ -82,25 +82,3 @@ var tries=0,iv=setInterval(function(){tries++;
  if(tries>20)clearInterval(iv);},500);
 }catch(e){}
 })();
-
-/* «احسب قسطك» — يضيف تاب الحاسبة في النافيجيشن على كل الصفحات */
-(function(){
-  try{
-    if(/installments\.html$/.test(location.pathname)) return;
-    var en=false; try{ en = localStorage.getItem('qk_lang')==='en'; }catch(e){}
-    var label = en ? 'Installment calculator' : 'احسب قسطك';
-    function add(c){
-      if(!c) return;
-      if(c.querySelector('a[href="installments.html"]')) return;
-      var a=document.createElement('a');
-      a.href='installments.html';
-      a.textContent=label;
-      var first=c.querySelector('a[href="index.html"]');
-      if(first && first.parentNode===c){ first.insertAdjacentElement('afterend', a); }
-      else { c.appendChild(a); }
-    }
-    add(document.getElementById('dr'));
-    var navs=document.querySelectorAll('.nav');
-    for(var i=0;i<navs.length;i++) add(navs[i]);
-  }catch(e){}
-})();

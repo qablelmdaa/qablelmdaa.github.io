@@ -33,6 +33,9 @@ label{display:block;font-size:12.5px;font-weight:700;margin:12px 2px 5px;color:v
 input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font:700 16px 'Changa';color:var(--navy);background:#fff;text-align:right;outline:0}
 input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,119,46,.16)}
 select#mode{border-color:var(--navy);border-width:2px;font-weight:800}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.chip{flex:1 1 auto;border:1.5px solid var(--line);background:#fff;color:var(--mut);border-radius:11px;padding:10px 8px;font:800 12.5px 'Changa';cursor:pointer;white-space:nowrap;line-height:1.4}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .units{display:flex;gap:6px;margin-top:6px}
 .units button{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--mut);border-radius:10px;padding:8px 4px;font:800 13px 'Changa';cursor:pointer}
@@ -116,10 +119,10 @@ footer a{text-decoration:underline}
   <div class="sub" data-t="cardSub">مفيش فوايد ولا رسوم في الحسبة، مجموع وطرح على أرقامك.</div>
 
   <label data-t="wantLbl">عايز تعرف إيه؟</label>
-  <select id="mode">
-    <option value="price" data-t="optPrice">احسب سعر الوحدة</option>
-    <option value="inst" data-t="optInst">احسب قيمة القسط</option>
-  </select>
+  <div class="chips" id="modeChips">
+    <button type="button" class="chip on" data-v="price" data-t="optPrice">احسب سعر الوحدة</button>
+    <button type="button" class="chip" data-v="inst" data-t="optInst">احسب قيمة القسط</button>
+  </div>
 
   <div id="fieldsPrice">
     <div class="g2">
@@ -127,12 +130,12 @@ footer a{text-decoration:underline}
       <div><label data-t="instAmt">قيمة القسط (جنيه)</label><input id="aInst" class="num" type="text" inputmode="numeric" placeholder="8,000" data-tp="instAmtPh"></div>
     </div>
     <label data-t="freqLbl">القسط كل قد إيه؟</label>
-    <select id="aFreq">
-      <option value="m" data-t="fM">كل شهر</option>
-      <option value="q" selected data-t="fQ">كل 3 شهور</option>
-      <option value="s" data-t="fS">كل 6 شهور</option>
-      <option value="y" data-t="fY">كل سنة</option>
-    </select>
+    <div class="chips" id="aFreq">
+      <button type="button" class="chip" data-v="m" data-t="fM">كل شهر</button>
+      <button type="button" class="chip on" data-v="q" data-t="fQ">كل 3 شهور</button>
+      <button type="button" class="chip" data-v="s" data-t="fS">كل 6 شهور</button>
+      <button type="button" class="chip" data-v="y" data-t="fY">كل سنة</button>
+    </div>
     <label data-t="yearsLbl">عدد سنين الأقساط</label>
     <input id="aYears" type="number" inputmode="decimal" min="0" step="0.5" placeholder="8" data-tp="yearsPh">
   </div>
@@ -147,12 +150,12 @@ footer a{text-decoration:underline}
       <button id="uAmt" data-t="uAmt">جنيه</button>
     </div>
     <label data-t="freqLbl2">القسط كل قد إيه؟</label>
-    <select id="bFreq">
-      <option value="m" data-t="fM">كل شهر</option>
-      <option value="q" selected data-t="fQ">كل 3 شهور</option>
-      <option value="s" data-t="fS">كل 6 شهور</option>
-      <option value="y" data-t="fY">كل سنة</option>
-    </select>
+    <div class="chips" id="bFreq">
+      <button type="button" class="chip" data-v="m" data-t="fM">كل شهر</button>
+      <button type="button" class="chip on" data-v="q" data-t="fQ">كل 3 شهور</button>
+      <button type="button" class="chip" data-v="s" data-t="fS">كل 6 شهور</button>
+      <button type="button" class="chip" data-v="y" data-t="fY">كل سنة</button>
+    </div>
     <label data-t="yearsLbl2">عدد سنين الأقساط</label>
     <input id="bYears" type="number" inputmode="decimal" min="0" step="0.5" placeholder="8" data-tp="yearsPh">
   </div>
@@ -371,10 +374,10 @@ function render(){
   var r=null;
   if(mode==='price'){
     if(rawOf('aDown')===''||rawOf('aInst')===''||rawOf('aYears')===''){ out.className='outbox'; last=null; return; }
-    r=calcFromInstallment({down:numOf('aDown'),inst:numOf('aInst'),years:numOf('aYears'),freq:document.getElementById('aFreq').value});
+    r=calcFromInstallment({down:numOf('aDown'),inst:numOf('aInst'),years:numOf('aYears'),freq:chipVal('aFreq')});
   } else {
     if(rawOf('bPrice')===''||rawOf('bDown')===''||rawOf('bYears')===''){ out.className='outbox'; last=null; return; }
-    r=calcFromPrice({price:numOf('bPrice'),downMode:downMode,downVal:numOf('bDown'),years:numOf('bYears'),freq:document.getElementById('bFreq').value});
+    r=calcFromPrice({price:numOf('bPrice'),downMode:downMode,downVal:numOf('bDown'),years:numOf('bYears'),freq:chipVal('bFreq')});
   }
   if(r.error){ last=null; showMsg(r.error==='years'?'errYears':(r.error==='down'?'errDown':'errFill')); return; }
 
@@ -418,20 +421,30 @@ function render(){
   document.getElementById('schedBody').innerHTML=h;
 }
 
-/* الاختيار: الوحدة بكام / القسط بكام */
-document.getElementById('mode').addEventListener('change',function(){
-  mode=this.value;
+/* الاختيارات الأفقية */
+function chipVal(id){ var el=document.getElementById(id); var on=el?el.querySelector('.chip.on'):null; return on?on.getAttribute('data-v'):'q'; }
+function bindChips(id,after){
+  var el=document.getElementById(id); if(!el) return;
+  el.addEventListener('click',function(e){
+    var b=e.target; while(b&&b!==el&&!b.classList.contains('chip')) b=b.parentNode;
+    if(!b||b===el) return;
+    [].forEach.call(el.querySelectorAll('.chip'),function(c){c.classList.remove('on');});
+    b.classList.add('on');
+    if(after) after(b.getAttribute('data-v'));
+  });
+}
+bindChips('modeChips',function(v){
+  mode=v;
   document.getElementById('fieldsPrice').style.display = (mode==='price')?'':'none';
   document.getElementById('fieldsInst').style.display  = (mode==='inst')?'':'none';
   document.getElementById('outBox').className='outbox';
   hideMsg();
   render();
 });
-
 ['aDown','aInst','aYears'].forEach(function(id){ document.getElementById(id).addEventListener('input',render); });
-document.getElementById('aFreq').addEventListener('change',render);
+bindChips('aFreq',render);
 ['bPrice','bDown','bYears'].forEach(function(id){ document.getElementById(id).addEventListener('input',render); });
-document.getElementById('bFreq').addEventListener('change',render);
+bindChips('bFreq',render);
 
 var downMode='pct';
 document.getElementById('uPct').addEventListener('click',function(){

@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="supported-color-schemes" content="light"><meta name="darkreader-lock">
+<meta name="theme-color" content="#1f3b63">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>احسب قسطك | قبل الإمضا</title>
+<meta name="description" content="حاسبة اتجاهين: من القسط لسعر الوحدة، ومن سعر الوحدة لقيمة القسط. اكتب المقدم وقيمة القسط وعدد السنين واعرف الإجمالي على طول.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Aref+Ruqaa:wght@400;700&family=Changa:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--cream:#f6f0e2;--navy:#1f3b63;--navy2:#2c5083;--orange:#e8772e;--line:#e4dac2;--card:#fffdf7;--mut:#7a705a;--peach:#ffb27a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Changa',sans-serif;background:var(--cream);color:var(--navy);max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:24px}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:var(--card);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line)}
+.top .logo{height:46px;width:auto;object-fit:contain;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px #fff)}
+.top .right{display:flex;align-items:center;gap:8px}
+.top .menu{width:38px;height:38px;border:0;background:none;font-size:24px;color:var(--navy);line-height:1}
+.top .cta{background:var(--orange);color:#fff;border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px}
+.lsw{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:6px 10px;font:800 13px 'Changa',sans-serif;line-height:1.2;white-space:nowrap;cursor:pointer}
+.drawer{display:none;position:fixed;inset:58px 0 auto 0;max-width:480px;margin:0 auto;background:var(--card);z-index:19;border-bottom:1px solid var(--line);padding:6px 16px 14px;box-shadow:0 14px 24px rgba(0,0,0,.12)}
+.drawer.on{display:block}
+.drawer a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700}
+.drawer a.cur{color:var(--orange)}
+.drawer .dh{padding:12px 0 4px;font-size:12px;font-weight:800;color:var(--orange);border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(160deg,#1f3b63,#2c5083);color:#fff;padding:24px 16px 22px}
+.hero h1{font-family:'Lalezar',cursive;font-weight:400;font-size:29px;line-height:1.45;text-align:center}
+.hero h1 b{color:var(--peach);font-weight:400}
+.hero .hsub{margin-top:8px;text-align:center;font-size:13.5px;opacity:.92;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 16px 0}
+.card h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.card .sub{font-size:12.5px;color:var(--mut);line-height:1.7}
+label{display:block;font-size:12.5px;font-weight:700;margin:12px 2px 5px;color:var(--navy)}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font:700 16px 'Changa';color:var(--navy);background:#fff;text-align:right;outline:0}
+input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,119,46,.16)}
+select#mode{border-color:var(--navy);border-width:2px;font-weight:800}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.units{display:flex;gap:6px;margin-top:6px}
+.units button{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--mut);border-radius:10px;padding:8px 4px;font:800 13px 'Changa';cursor:pointer}
+.units button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.msg{margin-top:12px;background:#fbe3d1;color:#8a4b1e;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;display:none}
+.msg.on{display:block}
+.outbox{margin:14px 0 0;border-radius:14px;background:linear-gradient(160deg,#1f3b63,#2c5083);color:#fff;padding:16px;display:none}
+.outbox.on{display:block}
+.olbl{font-size:13px;color:#cfd8ea}
+.oval{font-family:'Lalezar',cursive;font-size:40px;color:var(--peach);direction:ltr;text-align:right;line-height:1.15;margin-top:2px}
+.oval small{font-family:'Changa';font-size:15px;font-weight:700;color:#cfd8ea;direction:rtl}
+.osub{font-size:13px;color:#cfd8ea;margin-top:2px}
+.orows{margin-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.orow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+.orow span{color:#cfd8ea}
+.orow b{font-weight:800;direction:ltr}
+.oline{margin-top:12px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.8;direction:ltr;text-align:right}
+.note{margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.8}
+details{margin:16px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:left;color:var(--orange);font-weight:800}
+details[open] summary::after{content:"–"}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+th,td{padding:8px 3px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:11.5px;color:var(--mut);font-weight:700}
+td.num{font-weight:800;direction:ltr}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font:800 16px 'Changa';padding:13px;margin-top:12px;text-align:center;cursor:pointer}
+.btn.wa{background:#1fae5a}
+.tel{display:block;text-align:center;margin-top:12px;font-size:13.5px;font-weight:700;text-decoration:underline;color:var(--navy)}
+.tiny{font-size:11.5px;color:var(--mut);line-height:1.7;margin-top:10px}
+footer{text-align:center;padding:26px 16px 10px;color:var(--mut);font-size:13px}
+footer .sig{font-family:'Aref Ruqaa',serif;font-size:20px;color:var(--navy);margin-bottom:6px}
+footer a{text-decoration:underline}
+@media(min-width:900px){
+  body{max-width:900px}
+  .drawer{max-width:none;padding:6px 24px 14px}
+  .hero{padding:40px 24px 34px}
+  .hero h1{font-size:38px}
+  .hero .hsub{font-size:15px}
+  .card,details{margin-left:24px;margin-right:24px}
+  .card{padding:24px}
+  .oval{font-size:46px}
+  .g2{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="logolink"><img class="logo" src="logo.png" alt="قبل الإمضا"></a>
+  <div class="right">
+    <button class="lsw" id="langBtn">EN</button>
+    <a class="cta" href="tel:+201035296292" data-t="call">كلمنا</a>
+    <button class="menu" id="menuBtn" aria-label="menu">☰</button>
+  </div>
+</div>
+<div class="drawer" id="dr">
+  <a href="index.html" data-nav="index.html" data-t="navBudget">ميزانيتك</a>
+  <a href="installments.html" class="cur" data-nav="installments.html" data-t="navInst">احسب قسطك</a>
+  <div class="dh" data-t="navSaleH">وحدات للبيع</div>
+  <a href="resale.html" data-nav="resale.html" data-t="navResale">ريسيل</a>
+  <a href="developer.html" data-nav="developer.html" data-t="navDev">مطور</a>
+  <div class="dh" data-t="navInvH">الاستثمار</div>
+  <a href="investment.html" data-nav="investment.html" data-t="navInv">وحدات مختارة مع خطة استثمارها</a>
+  <a href="rent.html" data-nav="rent.html" data-t="navRent">ايجارك يغطي القسط؟</a>
+</div>
+
+<div class="hero">
+  <h1 data-t-html="h1">احسب قسطك <b>بأي اتجاه</b></h1>
+  <div class="hsub" data-t="hsub">عارف القسط وعايز تعرف الوحدة بكام؟ أو العكس؟ اختار من تحت واكتب أرقامك، والباقي يطلع لوحده.</div>
+</div>
+
+<div class="card" id="calcCard">
+  <h3 data-t="cardTitle">حاسبة القسط</h3>
+  <div class="sub" data-t="cardSub">مفيش فوايد ولا رسوم في الحسبة، مجموع وطرح على أرقامك.</div>
+
+  <label data-t="wantLbl">عايز تعرف إيه؟</label>
+  <select id="mode">
+    <option value="price" data-t="optPrice">احسب سعر الوحدة</option>
+    <option value="inst" data-t="optInst">احسب قيمة القسط</option>
+  </select>
+
+  <div id="fieldsPrice">
+    <div class="g2">
+      <div><label data-t="downAmt">المقدم (جنيه)</label><input id="aDown" class="num" type="text" inputmode="numeric" placeholder="200,000" data-tp="downAmtPh"></div>
+      <div><label data-t="instAmt">قيمة القسط (جنيه)</label><input id="aInst" class="num" type="text" inputmode="numeric" placeholder="8,000" data-tp="instAmtPh"></div>
+    </div>
+    <label data-t="freqLbl">القسط كل قد إيه؟</label>
+    <select id="aFreq">
+      <option value="m" data-t="fM">كل شهر</option>
+      <option value="q" selected data-t="fQ">كل 3 شهور</option>
+      <option value="s" data-t="fS">كل 6 شهور</option>
+      <option value="y" data-t="fY">كل سنة</option>
+    </select>
+    <label data-t="yearsLbl">عدد سنين الأقساط</label>
+    <input id="aYears" type="number" inputmode="decimal" min="0" step="0.5" placeholder="8" data-tp="yearsPh">
+  </div>
+
+  <div id="fieldsInst" style="display:none">
+    <label data-t="priceLbl">سعر الوحدة (جنيه)</label>
+    <input id="bPrice" class="num" type="text" inputmode="numeric" placeholder="1,000,000" data-tp="pricePh">
+    <label data-t="downLbl">المقدم</label>
+    <input id="bDown" class="num" type="text" inputmode="numeric" placeholder="10" data-tp="bDownPh">
+    <div class="units">
+      <button id="uPct" class="on" data-t="uPct">% نسبة مئوية</button>
+      <button id="uAmt" data-t="uAmt">جنيه</button>
+    </div>
+    <label data-t="freqLbl2">القسط كل قد إيه؟</label>
+    <select id="bFreq">
+      <option value="m" data-t="fM">كل شهر</option>
+      <option value="q" selected data-t="fQ">كل 3 شهور</option>
+      <option value="s" data-t="fS">كل 6 شهور</option>
+      <option value="y" data-t="fY">كل سنة</option>
+    </select>
+    <label data-t="yearsLbl2">عدد سنين الأقساط</label>
+    <input id="bYears" type="number" inputmode="decimal" min="0" step="0.5" placeholder="8" data-tp="yearsPh">
+  </div>
+
+  <div class="msg" id="calcMsg"></div>
+
+  <div class="outbox" id="outBox">
+    <div class="olbl" id="outLbl"></div>
+    <div class="oval"><span id="outVal">0</span> <small data-t="egp">ج.م</small></div>
+    <div class="osub" id="outSub"></div>
+    <div class="orows" id="outRows"></div>
+    <div class="oline" id="outFormula"></div>
+  </div>
+  <div class="note" id="outNote"></div>
+</div>
+
+<details id="schedDet"><summary data-t="sched">الجدول سنة بسنة</summary><div id="schedBody"></div></details>
+
+<div class="card">
+  <h3 data-t="leadTitle">عايز الحسبة كاملة على واتساب؟</h3>
+  <div class="sub" data-t="leadSub">سيب اسمك ورقمك، ونبعتهالك على واتساب أو نكلمك نشرحلك الأرقام.</div>
+  <div class="g2">
+    <div><label data-t="yourName">اسمك</label><input id="leadName" type="text" autocomplete="name" placeholder="" data-tp="namePh"></div>
+    <div><label data-t="yourPhone">رقم الموبايل</label><input id="leadPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  </div>
+  <button class="btn wa" id="waBtn" data-t="waBtn">ابعتلي الحسبة واتساب</button>
+  <button class="btn" id="callBtn" data-t="callBtn">محتاج حد يشرحلي</button>
+  <a class="tel" href="tel:+201035296292">01035296292</a>
+  <div class="tiny" data-t="leadTiny">بضغطك هنا بتسجّل اسمك ورقمك، وممكن نتواصل معاك واتساب على رقمك.</div>
+</div>
+
+<footer>
+  <div class="sig">قبل الإمضا … غير بعدها</div>
+  <div><a href="https://www.youtube.com/@Ablelemdaa" target="_blank" rel="noopener" data-t="yt">يوتيوب «قبل الإمضا»</a></div>
+</footer>
+
+<script>
+/* ============ لغة الصفحة ============ */
+var LS='qk_lang';
+var LANG='ar';
+try{ LANG = localStorage.getItem(LS)==='en' ? 'en' : 'ar'; }catch(e){}
+var T={
+ ar:{
+  call:'كلمنا',
+  navBudget:'ميزانيتك', navInst:'احسب قسطك', navSaleH:'وحدات للبيع', navResale:'ريسيل', navDev:'مطور', navInvH:'الاستثمار', navInv:'وحدات مختارة مع خطة استثمارها', navRent:'ايجارك يغطي القسط؟',
+  h1:'احسب قسطك <b>بأي اتجاه</b>',
+  hsub:'عارف القسط وعايز تعرف الوحدة بكام؟ أو العكس؟ اختار من تحت واكتب أرقامك، والباقي يطلع لوحده.',
+  cardTitle:'حاسبة القسط', cardSub:'مفيش فوايد ولا رسوم في الحسبة، مجموع وطرح على أرقامك.',
+  wantLbl:'عايز تعرف إيه؟', optPrice:'احسب سعر الوحدة', optInst:'احسب قيمة القسط',
+  downAmt:'المقدم (جنيه)', instAmt:'قيمة القسط (جنيه)', downAmtPh:'200,000', instAmtPh:'8,000',
+  freqLbl:'القسط كل قد إيه؟', freqLbl2:'القسط كل قد إيه؟',
+  fM:'كل شهر', fQ:'كل 3 شهور', fS:'كل 6 شهور', fY:'كل سنة',
+  yearsLbl:'عدد سنين الأقساط', yearsLbl2:'عدد سنين الأقساط', yearsPh:'8',
+  priceLbl:'سعر الوحدة (جنيه)', pricePh:'1,000,000', downLbl:'المقدم', bDownPh:'10',
+  uPct:'% نسبة مئوية', uAmt:'جنيه',
+  totalPrice:'سعر الوحدة', instLbl:'القسط', priceShort:'سعر الوحدة', egp:'ج.م',
+  downAmt2:'المقدم', instCount:'عدد الأقساط', instTotal:'إجمالي الأقساط', downShare:'نسبة المقدم',
+  remain:'الباقي بعد المقدم', totalPaid:'إجمالي المدفوع',
+  note:'حسبة جمع وضرب على أرقامك: المقدم + مجموع الأقساط. من غير فوايد ولا رسوم إدارية.',
+  note2:'الحسبة على إن الباقي بيتقسم على عدد الأقساط بالساوي، من غير فوايد ولا رسوم إدارية.',
+  sched:'الجدول سنة بسنة',
+  thYear:'السنة', thCount:'عدد الأقساط', thYearAmt:'المدفوع في السنة', thPaid:'إجمالي مدفوع', thLeft:'المتبقي',
+  leadTitle:'عايز الحسبة كاملة على واتساب؟', leadSub:'سيب اسمك ورقمك، ونبعتهالك على واتساب أو نكلمك نشرحلك الأرقام.',
+  yourName:'اسمك', yourPhone:'رقم الموبايل', namePh:'اسمك',
+  waBtn:'ابعتلي الحسبة واتساب', callBtn:'محتاج حد يشرحلي',
+  leadTiny:'بضغطك هنا بتسجّل اسمك ورقمك، وممكن نتواصل معاك واتساب على رقمك.',
+  yt:'يوتيوب «قبل الإمضا»',
+  errFill:'كمّل الأرقام الأول عشان نحسبلك.', errDown:'المقدم أكبر من سعر الوحدة أو مساوي له.', errYears:'اكتب عدد سنين أكبر من صفر.',
+  freqEvery:'القسط', freqWord:{m:'كل شهر', q:'كل 3 شهور', s:'كل 6 شهور', y:'كل سنة'},
+  instWord:'قسط', yearsWord:'سنين',
+  needName:'اكتب اسمك.', needPhone:'رقم الموبايل مش صح. اكتب رقم مصري 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015، أو رقم دولي بـ + وكود الدولة.',
+  waMsgA:'أهلاً، أنا استخدمت حاسبة «احسب قسطك» وعايز الحسبة كاملة على واتساب.',
+  waMsgB:'أهلاً، أنا استخدمت حاسبة «احسب قسطك» ومحتاج حد يشرحلي الأرقام.'
+ },
+ en:{
+  call:'Call us',
+  navBudget:'Your budget', navInst:'Work out your installment', navSaleH:'Units for sale', navResale:'Resale', navDev:'Developer', navInvH:'Investment', navInv:'Selected units with an investment plan', navRent:'Does your rent cover the installment?',
+  h1:'Work out your installment <b>both ways</b>',
+  hsub:'Know the installment and want the unit price? Or the other way round? Pick below, enter your numbers, and the rest works itself out.',
+  cardTitle:'Installment calculator', cardSub:'No interest and no fees, just arithmetic on your numbers.',
+  wantLbl:'What do you want to know?', optPrice:'Work out the unit price', optInst:'Work out the installment',
+  downAmt:'Down payment (EGP)', instAmt:'Installment (EGP)', downAmtPh:'200,000', instAmtPh:'8,000',
+  freqLbl:'How often is the installment?', freqLbl2:'How often is the installment?',
+  fM:'Every month', fQ:'Every 3 months', fS:'Every 6 months', fY:'Every year',
+  yearsLbl:'Number of years', yearsLbl2:'Number of years', yearsPh:'8',
+  priceLbl:'Unit price (EGP)', pricePh:'1,000,000', downLbl:'Down payment', bDownPh:'10',
+  uPct:'% percent', uAmt:'EGP',
+  totalPrice:'Unit price', instLbl:'Installment', priceShort:'Unit price', egp:'EGP',
+  downAmt2:'Down payment', instCount:'Installments', instTotal:'Total installments', downShare:'Down payment share',
+  remain:'Remaining after down payment', totalPaid:'Total paid',
+  note:'Simple arithmetic on your numbers: down payment + all installments. No interest and no admin fees.',
+  note2:'This splits the remaining amount equally over the installments, with no interest and no admin fees.',
+  sched:'Year by year',
+  thYear:'Year', thCount:'Installments', thYearAmt:'Paid this year', thPaid:'Total paid', thLeft:'Remaining',
+  leadTitle:'Want the full breakdown on WhatsApp?', leadSub:'Leave your name and number and we will send it over, or call you to walk through the numbers.',
+  yourName:'Your name', yourPhone:'Mobile number', namePh:'Your name',
+  waBtn:'Send it to me on WhatsApp', callBtn:'I need someone to explain',
+  leadTiny:'By pressing here you register your name and number, and we may contact you on WhatsApp.',
+  yt:'«Qabl El Emda» on YouTube',
+  errFill:'Fill in the numbers first.', errDown:'The down payment is equal to or bigger than the price.', errYears:'Enter a number of years above zero.',
+  freqEvery:'Installment', freqWord:{m:'every month', q:'every 3 months', s:'every 6 months', y:'every year'},
+  instWord:'installments', yearsWord:'years',
+  needName:'Write your name.', needPhone:'That mobile number does not look right. Use an Egyptian 11-digit number starting 010/011/012/015, or an international number with + and the country code.',
+  waMsgA:'Hello, I used the «installment calculator» and I would like the full breakdown on WhatsApp.',
+  waMsgB:'Hello, I used the «installment calculator» and I need someone to explain the numbers to me.'
+ }
+};
+var D=T[LANG]||T.ar;
+function t(k){ return (D[k]!==undefined)?D[k]:T.ar[k]; }
+var ROOT = (location.pathname.indexOf('/preview/')>-1) ? '../' : '';
+document.documentElement.lang = LANG==='en' ? 'en' : 'ar';
+document.documentElement.dir  = LANG==='en' ? 'ltr' : 'rtl';
+
+function applyStatic(){
+  var i,els=document.querySelectorAll('[data-t]');
+  for(i=0;i<els.length;i++){ els[i].textContent = t(els[i].getAttribute('data-t')); }
+  els=document.querySelectorAll('[data-t-html]');
+  for(i=0;i<els.length;i++){ els[i].innerHTML = t(els[i].getAttribute('data-t-html')); }
+  els=document.querySelectorAll('[data-tp]');
+  for(i=0;i<els.length;i++){ els[i].placeholder = t(els[i].getAttribute('data-tp')); }
+  els=document.querySelectorAll('[data-nav]');
+  for(i=0;i<els.length;i++){ els[i].href = ROOT + els[i].getAttribute('data-nav'); }
+  document.querySelector('.logolink').href = ROOT + 'index.html';
+  var lg=document.querySelector('img.logo'); if(lg) lg.src = ROOT + 'logo.png';
+  document.getElementById('langBtn').textContent = LANG==='en' ? 'عربي' : 'EN';
+  document.title = (LANG==='en' ? 'Work out your installment' : 'احسب قسطك') + ' | ' + (LANG==='en' ? 'Qabl El Emda' : 'قبل الإمضا');
+}
+applyStatic();
+document.getElementById('langBtn').addEventListener('click',function(){
+  try{ localStorage.setItem(LS, LANG==='en' ? 'ar' : 'en'); }catch(e){}
+  location.reload();
+});
+document.getElementById('menuBtn').addEventListener('click',function(){
+  document.getElementById('dr').classList.toggle('on');
+});
+
+/* ============ أدوات ============ */
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmt1(n){ return (Math.round(n*10)/10).toLocaleString('en-US'); }
+function pct(n){ return '\u2066'+fmt1(n)+'%\u2069'; }
+function fmt2(n){ var r=Math.round(n*100)/100; return r.toLocaleString('en-US',{minimumFractionDigits:(r%1?2:0),maximumFractionDigits:2}); }
+function numOf(id){ return parseFloat(String(document.getElementById(id).value).replace(/,/g,''))||0; }
+function rawOf(id){ return String(document.getElementById(id).value).trim(); }
+function groupThousands(el){
+  el.addEventListener('input',function(){
+    var v=el.value.replace(/[^0-9.]/g,''), d=v.indexOf('.');
+    var ip=d<0?v:v.slice(0,d), fp=d<0?'':v.slice(d);
+    el.value=ip.replace(/\B(?=(\d{3})+(?!\d))/g,',')+fp;
+  });
+}
+document.querySelectorAll('input.num').forEach(groupThousands);
+
+/* ============ الحساب ============ */
+/*__CALC_START__*/
+var PER_YEAR={m:12,q:4,s:2,y:1};
+function countOf(years,freq){
+  var per=PER_YEAR[freq]||4;
+  return Math.round(years*per);
+}
+function calcFromInstallment(o){
+  var per=PER_YEAR[o.freq]||4, n=countOf(o.years,o.freq);
+  if(!(o.years>0)||n<1) return {error:'years'};
+  if(!(o.inst>0)||!(o.down>=0)) return {error:'fill'};
+  var totalInst=o.inst*n, total=o.down+totalInst;
+  return {freq:o.freq,per:per,n:n,years:o.years,inst:o.inst,down:o.down,
+          totalInst:totalInst,total:total,downPct:total>0?o.down/total*100:0};
+}
+function calcFromPrice(o){
+  if(!(o.price>0)) return {error:'fill'};
+  if(!(o.years>0)) return {error:'years'};
+  var down = (o.downMode==='pct') ? o.price*o.downVal/100 : o.downVal;
+  if(!(down>=0)) return {error:'fill'};
+  if(down>=o.price) return {error:'down'};
+  var n=countOf(o.years,o.freq); if(n<1) return {error:'years'};
+  var financed=o.price-down, inst=financed/n;
+  return {freq:o.freq,per:PER_YEAR[o.freq]||4,n:n,years:o.years,inst:inst,down:down,
+          financed:financed,total:o.price,totalInst:financed,downPct:o.price?down/o.price*100:0};
+}
+function schedule(r){
+  var rows=[],rem=r.n,y=0,paid=r.down;
+  while(rem>0){
+    y++;
+    var k=Math.min(r.per,rem); rem-=k;
+    var amt=k*r.inst; paid+=amt;
+    rows.push({year:y,k:k,amt:amt,paid:paid});
+  }
+  return rows;
+}
+/*__CALC_END__*/
+
+/* ============ العرض ============ */
+var mode='price', last=null;
+function freqText(freq){ return t('freqWord')[freq]||t('freqWord').q; }
+function yearsText(y){ return fmt2(y)+' '+t('yearsWord'); }
+function rowHtml(lbl,val){ return '<div class="orow"><span>'+lbl+'</span><b>'+val+'</b></div>'; }
+
+function showMsg(key){
+  var m=document.getElementById('calcMsg');
+  m.className='msg on'; m.textContent=t(key);
+  document.getElementById('outBox').className='outbox';
+}
+function hideMsg(){
+  var m=document.getElementById('calcMsg'); m.className='msg'; m.textContent='';
+}
+
+function render(){
+  var out=document.getElementById('outBox');
+  hideMsg();
+  var r=null;
+  if(mode==='price'){
+    if(rawOf('aDown')===''||rawOf('aInst')===''||rawOf('aYears')===''){ out.className='outbox'; last=null; return; }
+    r=calcFromInstallment({down:numOf('aDown'),inst:numOf('aInst'),years:numOf('aYears'),freq:document.getElementById('aFreq').value});
+  } else {
+    if(rawOf('bPrice')===''||rawOf('bDown')===''||rawOf('bYears')===''){ out.className='outbox'; last=null; return; }
+    r=calcFromPrice({price:numOf('bPrice'),downMode:downMode,downVal:numOf('bDown'),years:numOf('bYears'),freq:document.getElementById('bFreq').value});
+  }
+  if(r.error){ last=null; showMsg(r.error==='years'?'errYears':(r.error==='down'?'errDown':'errFill')); return; }
+
+  var lbl,val,sub,rows,formula,note;
+  if(mode==='price'){
+    lbl=t('totalPrice'); val=fmt(r.total);
+    sub=t('freqEvery')+' '+freqText(r.freq)+' — '+yearsText(r.years);
+    rows=rowHtml(t('downAmt2'),fmt(r.down)+' '+t('egp'))
+        +rowHtml(t('instCount'),fmt(r.n)+' '+t('instWord'))
+        +rowHtml(t('instTotal'),fmt(r.totalInst)+' '+t('egp'))
+        +rowHtml(t('downShare'),pct(r.downPct));
+    formula='\u2066'+fmt(r.down)+' + ('+fmt2(r.inst)+' × '+r.n+') = '+fmt(r.total)+'\u2069';
+    note=t('note');
+  } else {
+    lbl=t('instLbl'); val=fmt2(r.inst);
+    sub=t('freqEvery')+' '+freqText(r.freq)+' — '+fmt(r.n)+' '+t('instWord');
+    rows=rowHtml(t('priceShort'),fmt(r.total)+' '+t('egp'))
+        +rowHtml(t('downAmt2'),fmt(r.down)+' '+t('egp')+' ('+pct(r.downPct)+')')
+        +rowHtml(t('remain'),fmt(r.financed)+' '+t('egp'))
+        +rowHtml(t('instCount'),fmt(r.n)+' '+t('instWord'))
+        +rowHtml(t('totalPaid'),fmt(r.total)+' '+t('egp'));
+    formula='\u2066'+fmt(r.down)+' + ('+fmt2(r.inst)+' × '+r.n+') = '+fmt(r.total)+'\u2069';
+    note=t('note2');
+  }
+  document.getElementById('outLbl').textContent=lbl;
+  document.getElementById('outVal').textContent=val;
+  document.getElementById('outSub').textContent=sub;
+  document.getElementById('outRows').innerHTML=rows;
+  document.getElementById('outFormula').textContent=formula;
+  document.getElementById('outNote').textContent=note;
+  out.className='outbox on';
+  last={mode:mode,r:r,lbl:lbl,val:val,sub:sub};
+
+  var tot=r.total;
+  var h='<table><tr><th>'+t('thYear')+'</th><th>'+t('thCount')+'</th><th>'+t('thYearAmt')+'</th><th>'+t('thPaid')+'</th><th>'+t('thLeft')+'</th></tr>';
+  h+='<tr><td>—</td><td>—</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(tot-r.down)+'</td></tr>';
+  schedule(r).forEach(function(x){
+    h+='<tr><td>'+x.year+'</td><td>'+x.k+'</td><td class="num">'+fmt(x.amt)+'</td><td class="num">'+fmt(x.paid)+'</td><td class="num">'+fmt(tot-x.paid)+'</td></tr>';
+  });
+  h+='</table>';
+  document.getElementById('schedBody').innerHTML=h;
+}
+
+/* الاختيار: الوحدة بكام / القسط بكام */
+document.getElementById('mode').addEventListener('change',function(){
+  mode=this.value;
+  document.getElementById('fieldsPrice').style.display = (mode==='price')?'':'none';
+  document.getElementById('fieldsInst').style.display  = (mode==='inst')?'':'none';
+  document.getElementById('outBox').className='outbox';
+  hideMsg();
+  render();
+});
+
+['aDown','aInst','aYears'].forEach(function(id){ document.getElementById(id).addEventListener('input',render); });
+document.getElementById('aFreq').addEventListener('change',render);
+['bPrice','bDown','bYears'].forEach(function(id){ document.getElementById(id).addEventListener('input',render); });
+document.getElementById('bFreq').addEventListener('change',render);
+
+var downMode='pct';
+document.getElementById('uPct').addEventListener('click',function(){
+  if(downMode==='pct') return;
+  var price=numOf('bPrice'), amt=numOf('bDown');
+  if(price>0 && amt>0){ document.getElementById('bDown').value=fmt2(amt/price*100); }
+  else { document.getElementById('bDown').value=''; }
+  downMode='pct';
+  this.classList.add('on'); document.getElementById('uAmt').classList.remove('on');
+  document.getElementById('bDown').placeholder='10';
+  render();
+});
+document.getElementById('uAmt').addEventListener('click',function(){
+  if(downMode==='amt') return;
+  var price=numOf('bPrice'), p=numOf('bDown');
+  if(price>0 && p>0){ document.getElementById('bDown').value=fmt(price*p/100); }
+  else { document.getElementById('bDown').value=''; }
+  downMode='amt';
+  this.classList.add('on'); document.getElementById('uPct').classList.remove('on');
+  document.getElementById('bDown').placeholder='200,000';
+  render();
+});
+
+/* ============ الليد ============ */
+var LEADS_ENDPOINT="https://script.google.com/macros/s/AKfycbxZazefSknItf4HTo24BQEJUGCaG6cr_rH9Km9hiRv3U4EmeeVmCDvtp2_JQLk4ukn0/exec";
+var WHATSAPP_NUMBER="201035296292";
+function normPhone(p){
+  p = (p||"").replace(/[٠-٩۰-۹]/g, function(d){ var i = "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(d); return (i%10)+""; });
+  if(/[a-zA-Zء-ي]/.test(p)){ return null; }
+  var hadPlus = /^\s*\+/.test(p);
+  p = p.replace(/[\s\-\(\)]/g,"");
+  var digits = p.replace(/\D/g,"");
+  var eg = digits;
+  if(eg.indexOf("0020")===0){ eg = "0"+eg.substring(4); }
+  else if(eg.indexOf("20")===0 && eg.length===12){ eg = "0"+eg.substring(2); }
+  if(/^1[0125][0-9]{8}$/.test(eg)){ eg = "0"+eg; }
+  if(/^01[0125][0-9]{8}$/.test(eg) && !/^(\d)\1+$/.test(eg.substring(1))){ return "2"+eg; }
+  var intl = null;
+  if(hadPlus){ intl = digits; }
+  else if(p.indexOf("00")===0){ intl = digits.substring(2); }
+  if(intl && intl.length>=8 && intl.length<=15 && !/^(\d)\1+$/.test(intl)){ return intl; }
+  return null;
+}
+function postLead(name,phone,intent,kind){
+  if(!LEADS_ENDPOINT) return;
+  try{
+    fetch(LEADS_ENDPOINT,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:'name='+encodeURIComponent(name)+'&phone='+encodeURIComponent(phone)
+        +'&intent='+encodeURIComponent(intent)+'&source='+encodeURIComponent(kind)+'&strict=1'});
+  }catch(e){}
+}
+function leadOrAsk(){
+  var name=document.getElementById('leadName').value.trim();
+  var raw=document.getElementById('leadPhone').value;
+  var phone=normPhone(raw);
+  if(!name){ alert(t('needName')); return null; }
+  if(!phone){ alert(t('needPhone')); return null; }
+  try{ localStorage.setItem('qe_lead_v1',JSON.stringify({name:name,phone:raw.trim(),intent:'حاسبة القسط'})); }catch(e){}
+  postLead(name,raw.trim(),'حاسبة القسط','حاسبة القسط');
+  return {name:name,phone:phone};
+}
+function summary(){
+  if(!last) return '';
+  var r=last.r, out=[last.lbl+': '+last.val+' '+t('egp')+' ('+last.sub+')'];
+  if(last.mode==='price'){
+    out.push(t('downAmt2')+': '+fmt(r.down)+' '+t('egp'));
+    out.push(t('instCount')+': '+fmt(r.n)+' '+t('instWord'));
+    out.push(t('instTotal')+': '+fmt(r.totalInst)+' '+t('egp'));
+  } else {
+    out.push(t('priceShort')+': '+fmt(r.total)+' '+t('egp'));
+    out.push(t('downAmt2')+': '+fmt(r.down)+' '+t('egp'));
+    out.push(t('remain')+': '+fmt(r.financed)+' '+t('egp'));
+    out.push(t('instCount')+': '+fmt(r.n)+' '+t('instWord'));
+  }
+  return out.join('\n');
+}
+document.getElementById('waBtn').addEventListener('click',function(){
+  var ok=leadOrAsk(); if(!ok) return;
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(t('waMsgA')+'\n'+summary()),'_blank');
+});
+document.getElementById('callBtn').addEventListener('click',function(){
+  var ok=leadOrAsk(); if(!ok) return;
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(t('waMsgB')+'\n'+summary()),'_blank');
+});
+(function(){ try{ var s=JSON.parse(localStorage.getItem('qe_lead_v1')||'null');
+  if(s&&s.name&&s.phone){ document.getElementById('leadName').value=s.name; document.getElementById('leadPhone').value=s.phone; }
+}catch(e){} })();
+
+if(location.pathname.indexOf('/preview/')<0){
+  var an=document.createElement('script'); an.src=ROOT+'analytics.js?v=20261205c'; an.defer=true; document.body.appendChild(an);
+}
+</script>
+</body></html>

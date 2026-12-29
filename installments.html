@@ -56,10 +56,16 @@ details summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:14.5px;l
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";float:left;color:var(--orange);font-weight:800}
 details[open] summary::after{content:"–"}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
-th,td{padding:8px 3px;border-bottom:1px solid var(--line);text-align:right}
-th{font-size:11.5px;color:var(--mut);font-weight:700}
+.sched-wrap{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
+.sched-wrap::-webkit-scrollbar{width:8px}
+.sched-wrap::-webkit-scrollbar-thumb{background:#d8cdb4;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:11.5px;color:var(--mut);font-weight:700;position:sticky;top:0;background:var(--card);z-index:1;box-shadow:0 1px 0 var(--line)}
 td.num{font-weight:800;direction:ltr}
+.sched-top{margin-top:12px;background:#f6f0e2;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:baseline}
+.sched-top b{font-weight:800;direction:ltr}
+.sched-hint{margin-top:7px;text-align:center;font-size:11.5px;color:var(--mut)}
 .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font:800 16px 'Changa';padding:13px;margin-top:12px;text-align:center;cursor:pointer}
 .btn.wa{background:#1fae5a}
 .tel{display:block;text-align:center;margin-top:12px;font-size:13.5px;font-weight:700;text-decoration:underline;color:var(--navy)}
@@ -207,8 +213,9 @@ var T={
   remain:'الباقي بعد المقدم', totalPaid:'إجمالي المدفوع',
   note:'حسبة جمع وضرب على أرقامك: المقدم + مجموع الأقساط. من غير فوايد ولا رسوم إدارية.',
   note2:'الحسبة على إن الباقي بيتقسم على عدد الأقساط بالساوي، من غير فوايد ولا رسوم إدارية.',
-  sched:'الجدول سنة بسنة',
-  thYear:'السنة', thCount:'عدد الأقساط', thYearAmt:'المدفوع في السنة', thPaid:'إجمالي مدفوع', thLeft:'المتبقي',
+  sched:'الجدول قسط قسط',
+  thNo:'#', thMonth:'الشهر', thAmt:'القسط', thLeft:'المتبقي',
+  downLine:'المقدم (مدفوع قبل الأقساط)', scrollHint:'اسحب جوه الجدول تشوف باقي الأقساط',
   leadTitle:'عايز الحسبة كاملة على واتساب؟', leadSub:'سيب اسمك ورقمك، ونبعتهالك على واتساب أو نكلمك نشرحلك الأرقام.',
   yourName:'اسمك', yourPhone:'رقم الموبايل', namePh:'اسمك',
   waBtn:'ابعتلي الحسبة واتساب', callBtn:'محتاج حد يشرحلي',
@@ -239,8 +246,9 @@ var T={
   remain:'Remaining after down payment', totalPaid:'Total paid',
   note:'Simple arithmetic on your numbers: down payment + all installments. No interest and no admin fees.',
   note2:'This splits the remaining amount equally over the installments, with no interest and no admin fees.',
-  sched:'Year by year',
-  thYear:'Year', thCount:'Installments', thYearAmt:'Paid this year', thPaid:'Total paid', thLeft:'Remaining',
+  sched:'Installment by installment',
+  thNo:'#', thMonth:'Month', thAmt:'Installment', thLeft:'Remaining',
+  downLine:'Down payment (paid before the installments)', scrollHint:'Scroll inside the table to see the rest',
   leadTitle:'Want the full breakdown on WhatsApp?', leadSub:'Leave your name and number and we will send it over, or call you to walk through the numbers.',
   yourName:'Your name', yourPhone:'Mobile number', namePh:'Your name',
   waBtn:'Send it to me on WhatsApp', callBtn:'I need someone to explain',
@@ -325,15 +333,20 @@ function calcFromPrice(o){
   return {freq:o.freq,per:PER_YEAR[o.freq]||4,n:n,years:o.years,inst:inst,down:down,
           financed:financed,total:o.price,totalInst:financed,downPct:o.price?down/o.price*100:0};
 }
+var MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var STEP={m:1,q:3,s:6,y:12};
+function monthLabel(d){ var ms=(LANG==='en')?MONTHS_EN:MONTHS_AR; return ms[d.getMonth()]+' '+d.getFullYear(); }
+function firstMonth(){ var n=new Date(); return new Date(n.getFullYear(),n.getMonth(),1); }
+function addMonths(d,k){ return new Date(d.getFullYear(),d.getMonth()+k,1); }
 function schedule(r){
-  var rows=[],rem=r.n,y=0,paid=r.down;
-  while(rem>0){
-    y++;
-    var k=Math.min(r.per,rem); rem-=k;
-    var amt=k*r.inst; paid+=amt;
-    rows.push({year:y,k:k,amt:amt,paid:paid});
+  var step=STEP[r.freq]||3, d=firstMonth(), out=[];
+  for(var i=1;i<=r.n;i++){
+    var left=r.total-r.down-r.inst*i; if(left<0.005) left=0;
+    out.push({n:i,label:monthLabel(d),amt:r.inst,left:left});
+    d=addMonths(d,step);
   }
-  return rows;
+  return out;
 }
 /*__CALC_END__*/
 
@@ -395,13 +408,13 @@ function render(){
   out.className='outbox on';
   last={mode:mode,r:r,lbl:lbl,val:val,sub:sub};
 
-  var tot=r.total;
-  var h='<table><tr><th>'+t('thYear')+'</th><th>'+t('thCount')+'</th><th>'+t('thYearAmt')+'</th><th>'+t('thPaid')+'</th><th>'+t('thLeft')+'</th></tr>';
-  h+='<tr><td>—</td><td>—</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(r.down)+'</td><td class="num">'+fmt(tot-r.down)+'</td></tr>';
+  var h='<div class="sched-top"><span>'+t('downLine')+'</span><b>'+fmt(r.down)+' '+t('egp')+'</b></div>';
+  h+='<div class="sched-wrap"><table><thead><tr><th>'+t('thNo')+'</th><th>'+t('thMonth')+'</th><th>'+t('thAmt')+'</th><th>'+t('thLeft')+'</th></tr></thead><tbody>';
   schedule(r).forEach(function(x){
-    h+='<tr><td>'+x.year+'</td><td>'+x.k+'</td><td class="num">'+fmt(x.amt)+'</td><td class="num">'+fmt(x.paid)+'</td><td class="num">'+fmt(tot-x.paid)+'</td></tr>';
+    h+='<tr><td>'+x.n+'</td><td>'+x.label+'</td><td class="num">'+fmt2(x.amt)+'</td><td class="num">'+fmt(x.left)+'</td></tr>';
   });
-  h+='</table>';
+  h+='</tbody></table></div>';
+  h+='<div class="sched-hint">'+t('scrollHint')+'</div>';
   document.getElementById('schedBody').innerHTML=h;
 }
 

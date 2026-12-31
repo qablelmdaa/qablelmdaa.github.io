@@ -182,6 +182,9 @@ html{background:#f6f0e2}
   <input id="amt" inputmode="numeric" placeholder="مثال: 3,000,000" data-en-ph="e.g. 3,000,000">
   <div class="hint2" id="amtHint" data-en="Write the number in pounds; it formats itself.">اكتب الرقم بالجنيه، وهو بيتظبط لوحده.</div></div>
 
+ <div class="fld" id="instBox" style="display:none"><label data-en="The installment you can pay every 3 months">القسط اللي تقدر تدفعه كل ٣ شهور</label>
+  <input id="amt2" inputmode="numeric" placeholder="مثال: 40,000" data-en-ph="e.g. 40,000"></div>
+
  <div class="fld"><label data-en="Number of rooms">عدد الغرف</label>
   <select id="rooms">
    <option value="" selected disabled data-en="Choose">اختار</option>
@@ -190,6 +193,16 @@ html{background:#f6f0e2}
    <option value="٣ غرف" data-en="3 bedrooms">٣ غرف</option>
    <option value="٤ غرف" data-en="4 bedrooms">٤ غرف</option>
    <option value="مش متأكد" data-en="Not sure yet">مش متأكد</option>
+  </select></div>
+
+ <div class="fld"><label data-en="When do you want to receive the unit?">الاستلام إمتى؟</label>
+  <select id="dlv">
+   <option value="" selected disabled data-en="Choose">اختار</option>
+   <option value="استلام فوري" data-en="Ready now">استلام فوري</option>
+   <option value="٦ شهور" data-en="6 months">٦ شهور</option>
+   <option value="سنة" data-en="1 year">سنة</option>
+   <option value="سنتين" data-en="2 years">سنتين</option>
+   <option value="٣ سنين وأكتر" data-en="3 years or more">٣ سنين وأكتر</option>
   </select></div>
 
  <div class="fld"><label data-en="Area, compound or district">المنطقة أو الكمبوند أو المساحة</label>
@@ -202,7 +215,7 @@ html{background:#f6f0e2}
   <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" data-en-ph="01xxxxxxxxx"></div>
 
  <button class="btn wa" type="button" id="send" data-en="Send it on WhatsApp">ابعت الطلب على واتساب</button>
- <div id="msg" data-en="Fill the name, a valid Egyptian mobile, the amount and the rooms.">اكتب الاسم، ورقم موبايل مصري صح، والمبلغ، وعدد الغرف.</div>
+ <div id="msg" data-en="Fill the name, a valid Egyptian mobile, the amount, the rooms and the delivery.">اكتب الاسم، ورقم موبايل مصري صح، والمبلغ، وعدد الغرف، والاستلام.</div>
  <div id="done" data-en="Your request is written out in WhatsApp — just press send there.">طلبك اتكتب في واتساب، اضغط إرسال هناك وخلاص.</div>
  <div class="note" data-en="We use it to answer your request only. No account needed.">بنستخدم بياناتك للرد على طلبك بس. مفيش تسجيل ولا حساب.</div>
 </div>
@@ -243,10 +256,14 @@ html{background:#f6f0e2}
       +'&intent='+encodeURIComponent(intent)+'&source='+encodeURIComponent(kind)+'&strict=1'});
   }catch(e){}
  }
- var amt=document.getElementById('amt');
+ var amt=document.getElementById('amt'),amt2=document.getElementById('amt2');
  amt.addEventListener('input',function(){
   var d=digits(amt.value);
   amt.value=d?f(d):'';
+ });
+ amt2.addEventListener('input',function(){
+  var d=digits(amt2.value);
+  amt2.value=d?f(d):'';
  });
  var bC=document.getElementById('pkCash'),bI=document.getElementById('pkInst');
  var lbl=document.getElementById('amtLbl');
@@ -256,6 +273,9 @@ html{background:#f6f0e2}
   bI.className=(m==='inst'?'on':'');
   lbl.textContent=(m==='cash')?(EN?'The cash you have':'الكاش اللي معاك'):(EN?'The down payment you can pay':'المقدم اللي تقدر تدفعه');
   amt.placeholder=(m==='cash')?(EN?'e.g. 3,000,000':'مثال: 3,000,000'):(EN?'e.g. 1,500,000':'مثال: 1,500,000');
+  var ib=document.getElementById('instBox');
+  ib.style.display=(m==='inst')?'block':'none';
+  if(m!=='inst'){amt2.value='';}
  }
  bC.addEventListener('click',function(){setMode('cash');});
  bI.addEventListener('click',function(){setMode('inst');});
@@ -264,30 +284,36 @@ html{background:#f6f0e2}
   var name=(document.getElementById('name').value||'').trim();
   var raw=(document.getElementById('phone').value||'').trim();
   var amount=digits(amt.value);
+  var instAmt=digits(amt2.value);
   var rooms=document.getElementById('rooms').value||'';
+  var dlv=document.getElementById('dlv').value||'';
   var area=(document.getElementById('area').value||'').trim();
   var msgBox=document.getElementById('msg');
-  if(!name||!normPhone(raw)||!amount||!rooms){msgBox.style.display='block';return;}
+  if(!name||!normPhone(raw)||!amount||!rooms||!dlv||(mode==='inst'&&!instAmt)){msgBox.style.display='block';return;}
   msgBox.style.display='none';
   var amountTxt=f(amount)+' جنيه';
   var lines=(EN?[
    'Hello, I am '+name+'.',
    'I am looking for a unit '+(mode==='cash'?'for cash.':'on installments.'),
-   (mode==='cash'?'The cash I have: ':'The down payment I can pay: ')+amountTxt,
+   (mode==='cash'?'The cash I have: ':'The down payment I can pay: ')+amountTxt
+  ].concat(mode==='inst'?['Installment every 3 months: '+f(instAmt)+' EGP']:[]).concat([
    'Number of rooms: '+rooms,
+   'Delivery: '+dlv,
    'Area / compound / district: '+(area||'not decided'),
    'My mobile: '+raw,
    'Sent from the «ميزانيتك» page on the Qabl El Emda site.'
-  ]:[
+  ]):[
    'أهلاً، أنا '+name+'.',
    'بدور على وحدة '+(mode==='cash'?'كاش.':'بالتقسيط.'),
-   (mode==='cash'?'الكاش اللي معايا: ':'المقدم اللي أقدر أدفعه: ')+amountTxt,
+   (mode==='cash'?'الكاش اللي معايا: ':'المقدم اللي أقدر أدفعه: ')+amountTxt
+  ].concat(mode==='inst'?['القسط كل ٣ شهور: '+f(instAmt)+' جنيه']:[]).concat([
    'عدد الغرف: '+rooms,
+   'الاستلام: '+dlv,
    'المنطقة أو الكمبوند أو المساحة: '+(area||'مش محدد'),
    'موبايلي: '+raw,
    'الطلب من صفحة «ميزانيتك» على موقع «قبل الإمضا».'
-  ]).join('\n');
-  var intent=(mode==='cash'?'كاش ':'مقدم ')+amountTxt+' | '+rooms+(area?' | '+area:'');
+  ])).join('\n');
+  var intent=(mode==='cash'?'كاش ':'مقدم ')+amountTxt+(mode==='inst'?' + قسط كل ٣ شهور '+f(instAmt):'')+' | '+rooms+' | استلام: '+dlv+(area?' | '+area:'');
   postLead(name,raw,'ميزانيتك: '+intent,'صفحة ميزانيتك');
   try{localStorage.setItem('qe_lead_v1',JSON.stringify({name:name,phone:raw,intent:intent}));}catch(e){}
   var href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines);

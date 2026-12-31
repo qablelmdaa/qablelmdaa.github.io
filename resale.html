@@ -364,7 +364,7 @@ var QK_FEAT=[
    rows+='<div class="fr"><span>'+(EN?'Payment':'الدفع')+'</span><b>'+(EN?'Cash':'كاش')+'</b></div>';
   }else{
    rows+='<div class="fr"><span>'+(EN?'Down payment':'المقدم')+'</span><b>'+f(u.down)+'</b></div>';
-   rows+='<div class="fr"><span>'+(EN?'Installment':'القسط')+'</span><b>'+f(u.inst)+(u.every?' · '+u.every[L]:'')+'</b></div>';
+   rows+='<div class="fr"><span>'+(EN?'Installment':'القسط')+'</span><b>'+f(u.inst)+(u.every?' · '+(EN?u.everyEn:u.every):'')+'</b></div>';
   }
   var detail='';
   if(u.cash){
@@ -378,7 +378,7 @@ var QK_FEAT=[
   }
   return '<div class="vcard'+(u.res?' res':'')+'">'
    +'<div class="ph" style="background-image:url(\'alexwest.jpg\')">'
-   +'<span class="dlv '+band+'">'+esc(u.deliv[L])+'</span>'
+   +'<span class="dlv '+band+'">'+esc(EN?u.delivEn:u.deliv)+'</span>'
    +(u.res?'<span class="rsv">'+(EN?'Reserved':'تم الحجز')+'</span>':'')
    +'</div>'
    +'<div class="bd"><div class="loc">'+(EN?'Alex West · Alexandria':'أليكس ويست · الإسكندرية')+'</div>'

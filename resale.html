@@ -229,7 +229,16 @@ render();
   if(/^00\d{10,}$/.test(digits))return digits.substring(2);
   return null;
  }
- function qkPostLead(name,phone,intent,kind){
+ function isOwnPhone_(p){
+  var s=String(p==null?'':p).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x0660;}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x06F0;});
+  var d=s.replace(/\D/g,'');
+  if(d.indexOf('0020')===0)d=d.slice(4);
+  if(d.length===12&&d.indexOf('20')===0)d=d.slice(2);
+  if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);
+  return d==='1000670096';
+}
+function qkPostLead(name,phone,intent,kind){
+  if(isOwnPhone_(phone)) return;
   if(typeof LEADS_ENDPOINT==='undefined'||!LEADS_ENDPOINT)return;
   try{
    fetch(LEADS_ENDPOINT,{method:'POST',mode:'no-cors',

@@ -257,7 +257,7 @@ window.__qkTr=tr;
 /* ---------- header nav (desktop) ---------- */
 (function(){
 var EN=false;try{EN=localStorage.getItem('qk_lang')==='en';}catch(e){}
-var MW=EN?1280:1100;var css='.qknav{display:none}@media(min-width:'+MW+'px){.qknav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;margin:0 10px;min-width:0}.qknav a{white-space:nowrap;font-weight:700;font-size:'+(EN?'13.5':'14')+'px;color:#1f3b63;text-decoration:none;padding:8px '+(EN?'7':'9')+'px;border-radius:9px;border-bottom:3px solid transparent}.qknav a:hover{background:#f6f0e2}.qknav a.on{color:#e8772e;border-bottom-color:#e8772e;border-radius:9px 9px 0 0}.top .menu{display:none!important}}';
+var MW=EN?1280:1100;var css='.qknav{display:none}@media(min-width:'+MW+'px){.qknav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;margin:0 10px;min-width:0}.qknav a{white-space:nowrap;font-weight:700;font-size:'+(EN?'13.5':'14')+'px;color:#1f3b63;text-decoration:none;padding:8px '+(EN?'7':'9')+'px;border-radius:9px;border-bottom:3px solid transparent}.qknav a:hover{background:#f6f0e2}.qknav a.on{color:#e8772e;border-bottom-color:#e8772e;border-radius:9px 9px 0 0}.top .menu{display:none!important}.top>a{flex:0 0 auto}.top .act{flex:0 0 auto}.top .cta{white-space:nowrap}.qknav{overflow:visible}}';
 var L=EN?[['Home','index.html',''],['Resale','resale.html',''],['Developer','developer.html',''],['Projects map','map.html',''],['Your budget','index.html#top',''],['Calculate your unit','index.html#calc','#calc'],['Installment calculator','installments.html',''],['Rent vs installment','rent.html',''],['Sell your unit','sell.html',''],['Real estate financing','index.html#finance','#finance'],['Contact','index.html#help','#help']]:[['الرئيسية','index.html',''],['ريسيل','resale.html',''],['مطوّر','developer.html',''],['خريطة المشاريع','map.html',''],['ميزانيتك','index.html#top',''],['احسب وحدتك','index.html#calc','#calc'],['احسب قسطك','installments.html',''],['ايجارك يغطي القسط','rent.html',''],['بيع وحدتك','sell.html',''],['تمويل عقاري','index.html#finance','#finance'],['كلمنا','index.html#help','#help']];
 function file(){var f=location.pathname.split('/').pop();return f||'index.html';}
 function build(){var top=document.querySelector('.top');
@@ -270,7 +270,30 @@ function build(){var top=document.querySelector('.top');
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  var nav=document.createElement('nav');nav.className='qknav';
  L.forEach(function(x){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.setAttribute('data-f',x[1].split('#')[0]);a.setAttribute('data-h',x[2]);nav.appendChild(a);});
- var logo=top.querySelector('a');(logo||top.firstChild).after(nav);mark();window.addEventListener('hashchange',mark);}
+ var logo=top.querySelector('a');(logo||top.firstChild).after(nav);mark();fitNav();window.addEventListener('hashchange',mark);window.addEventListener('resize',function(){clearTimeout(window.__qkfit);window.__qkfit=setTimeout(fitNav,120);});if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitNav);}setTimeout(fitNav,300);setTimeout(fitNav,1200);}
+function fitNav(){
+ var top=document.querySelector('.top'),nav=document.querySelector('.qknav');
+ if(!top||!nav)return;
+ if(getComputedStyle(nav).display==='none')return;
+ var menu=top.querySelector('.menu'),links=nav.querySelectorAll('a');
+ var baseFS=EN?13.5:14,basePad=EN?7:9,fs=baseFS,lg=top.querySelector('.logo');
+ var lgH=lg?lg.style.height:'';
+ function apply(size,pad){for(var i=0;i<links.length;i++){links[i].style.fontSize=size+'px';links[i].style.padding='7px '+pad+'px';}}
+ apply(baseFS,basePad);
+ if(lg)lg.style.height=lgH;
+ nav.style.display='';
+ if(menu)menu.style.removeProperty('display');
+ var guard=0;
+ while(nav.scrollWidth>nav.clientWidth+1&&fs>10.5&&guard<24){fs-=0.5;guard++;apply(fs,Math.max(4,Math.round(fs*0.5)));}
+ if(nav.scrollWidth>nav.clientWidth+1&&lg){
+  lg.style.height='42px';guard=0;
+  while(nav.scrollWidth>nav.clientWidth+1&&fs>10&&guard<16){fs-=0.5;guard++;apply(fs,4);}
+ }
+ if(nav.scrollWidth>nav.clientWidth+1){
+  nav.style.display='none';
+  if(menu)menu.style.setProperty('display','block','important');
+ }
+}
 function mark(){var f=file(),h=location.hash;if(f==='unit.html')f='resale.html';var on=null;
  var as=document.querySelectorAll('.qknav a');Array.prototype.forEach.call(as,function(a){a.className='';});
  Array.prototype.forEach.call(as,function(a){var af=a.getAttribute('data-f'),ah=a.getAttribute('data-h');

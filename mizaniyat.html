@@ -248,8 +248,16 @@ html{background:#f6f0e2}
   if(/^00\d{10,}$/.test(d))return d.substring(2);
   return null;
  }
+ function isOwnNumber(phone){
+  var d=digits(normPhone(phone)||phone);
+  if(d.indexOf('0020')===0)d=d.substring(4);
+  if(d.length===11&&d.charAt(0)==='0')d=d.substring(1);
+  if(d.length===10&&d.charAt(0)==='1')d='20'+d;
+  return d==='201000670096';
+ }
  function postLead(name,phone,intent,kind){
   if(typeof LEADS_ENDPOINT==='undefined'||!LEADS_ENDPOINT)return;
+  if(isOwnNumber(phone))return;
   try{
    fetch(LEADS_ENDPOINT,{method:'POST',mode:'no-cors',
     headers:{'Content-Type':'application/x-www-form-urlencoded'},

@@ -356,7 +356,7 @@ var UP=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgL
     window.addEventListener('keydown',stop);
     function dest(){
       var u=document.getElementById('unitRow'); if(!u)return null;
-      var sec=u.closest('.sec')||u, hd=document.querySelector('header'), hh=hd?hd.getBoundingClientRect().height:0;
+      var sec=u.closest('.sec')||u, hd=document.querySelector('.top')||document.querySelector('header'), hh=hd?hd.getBoundingClientRect().height:0;
       return Math.max(0, Math.round(sec.getBoundingClientRect().top+window.pageYOffset-hh-6));
     }
     function run(){
